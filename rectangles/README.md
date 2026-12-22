@@ -1,5 +1,7 @@
 # The first two rectangular spirals
 
+The [126-cell start](flat/README.md) and [127-cell start](deep/README.md) come from shortening both vertical sides of the [133-cell square](../records/README.md) in succession. See [the crossing construction](../search/chronology/README.md). The 127-cell board has the same eventual spiral as the 145-cell example below.
+
 The [134-cell start](slim/README.md) has two extra vertical units in the eventual spiral and a different infinite turn sequence. The [137-cell start](narrow/README.md) reaches the tall spiral with 22 fewer initial marks. The two original boards below illustrate how the horizontal and vertical extensions differ.
 
 A **145-cell input** follows a spiral with an extra horizontal connector

@@ -9,6 +9,8 @@ from test_seed import trace_with_vectors
 from verify import ROOT, Board, reference
 
 CASES = (
+    ("flat", 126, 23405, 2, 0, 9390, 1296, 1193, 1504),
+    ("deep", 127, 22269, 1, 0, 9994, 1269, 1220, 1676),
     ("slim", 134, 23044, 0, 2, 12695, 1337, 1263, 1778),
     ("narrow", 137, 21040, 0, 1, 12813, 1268, 1242, 1901),
     ("wide", 145, 24218, 1, 0, 18210, 1436, 1384, 2077),
@@ -122,12 +124,35 @@ class Rectangles(unittest.TestCase):
                         (state.pos, state.heading), ((-8 - 2 * x, 40 + 2 * y), 0)
                     )
 
+    def test_text_grid_relative_to_ant(self):
+        for case, *_ in CASES:
+            with self.subTest(case=case):
+                seed, _, _, _ = load(case)
+                path = ROOT / "rectangles" / case / "board.txt"
+                header, *rows = path.read_text().splitlines()
+                r, c, d = map(int, header.split())
+                self.assertEqual(d, seed.heading)
+                self.assertEqual(rows[r][c], ".")
+                self.assertEqual(len({len(row) for row in rows}), 1)
+                self.assertEqual(set("".join(rows)), {"X", "."})
+                ax, ay = seed.pos
+                marks = {
+                    (ax + x - c, ay + r - y)
+                    for y, row in enumerate(rows)
+                    for x, symbol in enumerate(row)
+                    if symbol == "X"
+                }
+                self.assertEqual(marks, seed.black)
+
     def test_negative_controls(self):
         for case, *_ in CASES:
             with self.subTest(case=case):
                 seed, t, x, y = load(case)
                 with self.assertRaises(ValueError):
                     certify(seed, t - 1, x, y)
+                wrong = Board(seed.black, seed.pos, (seed.heading + 1) % 4)
+                with self.assertRaises(ValueError):
+                    certify(wrong, t, x, y)
                 with self.assertRaises(ValueError):
                     certify(seed, t, y, x)
                 trace, _ = trace_with_vectors(seed, t)

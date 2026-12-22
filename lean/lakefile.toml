@@ -63,6 +63,12 @@ name = "SlimSeed"
 [[lean_lib]]
 name = "RectXYEdge"
 
+[[lean_lib]]
+name = "DeepSeed"
+
+[[lean_lib]]
+name = "FlatSeed"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

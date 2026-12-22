@@ -75,13 +75,17 @@ struct Options {
     int early = 0, earlyLength = 0, bonus = 0;
     long long quota = 0;
     vector<pair<int, int>> otherWindows;
-    bool memo = false, checkDemand = true;
+    bool memo = false, checkDemand = true, allowFree = false;
     string output;
 
     Options(int argc, char** argv) {
+        if (argc >= 25 && string(argv[argc-1]) == "--allow-free") {
+            allowFree = true;
+            --argc;
+        }
         check(argc == 13 || argc == 19 || argc == 20 || (argc >= 24 && argc % 2 == 0),
               "Expected goal donor output axis side cut center gap width allowance "
-              "extra budget [length freeBlack begin1 end1 begin2 end2 [checkDemand [early earlyLength bonus quota [begin end ...]]]]");
+              "extra budget [length freeBlack begin1 end1 begin2 end2 [checkDemand [early earlyLength bonus quota [begin end ...] [--allow-free]]]]");
         output = argv[3];
         axis = stoi(argv[4]);
         side = stoi(argv[5]);
@@ -480,7 +484,7 @@ struct Solver {
                     restore(reads.size() - 1);
                     if (stop()) break;
                 }
-                if (connector && (old == v.bit() || (old == 2 && v.time >= opt.early))) {
+                if (connector && (old == v.bit() || (old == 2 && (opt.allowFree || v.time >= opt.early)))) {
                     connect(j, i, level, remaining, p, v.out, 0, opt.freeBlack);
                 }
             }

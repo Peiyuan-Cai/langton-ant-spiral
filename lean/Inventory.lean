@@ -17,7 +17,7 @@ private def inspectTarget (target : Name) : IO Unit := do
   let mut skips : NameSet := {}
   for name in env.header.moduleNames, md in env.header.moduleData do
     unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `DeepSeed, `FlatSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
     `RectXYFrontier, `RectXYOptimal, `RectXYStartup, `RectXYEdge].any (fun p => p.isPrefixOf name) do continue
     count := count + 1
     for c in md.constants do
@@ -52,6 +52,8 @@ def main (args : List String) : IO Unit :=
   | ["RectResults"] => inspectTarget `RectResults
   | ["NarrowSeed"] => inspectTarget `NarrowSeed
   | ["SlimSeed"] => inspectTarget `SlimSeed
+  | ["DeepSeed"] => inspectTarget `DeepSeed
+  | ["FlatSeed"] => inspectTarget `FlatSeed
   | ["Isolation"] => inspectTarget `Isolation
   | ["RectXYPeriod"] => inspectTarget `RectXYPeriod
   | ["RectXYSigned"] => inspectTarget `RectXYSigned

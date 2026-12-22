@@ -17,12 +17,14 @@ def board_picture(name, seed):
     )
     c.text(80, 43, title, 30, INK, 700)
     c.text(80, 80, f"Initial board for the {name} spiral", 21, SOFT)
-    c.text(880, 43, f"▲   {seed.pos}    NORTH", 21, RED, 700, "end", 1)
+    heading = ("NORTH", "EAST", "SOUTH", "WEST")[seed.heading]
+    pointer = "▲▶▼◀"[seed.heading]
+    c.text(880, 43, f"{pointer}   {seed.pos}    {heading}", 21, RED, 700, "end", 1)
     c.text(880, 80, "The ant starts on white.", 21, SOFT, anchor="end")
     require(
-        seed.heading == 0 and seed.pos not in seed.black, "Unexpected starting pose"
+        0 <= seed.heading < 4 and seed.pos not in seed.black, "Unexpected starting pose"
     )
-    c.field(80, 114, 800, 71, [(INK, seed.black)], seed.pos, grid=5)
+    c.field(80, 114, 800, 71, [(INK, seed.black)], seed.pos, grid=5, heading=seed.heading)
     c.save(f"{name}.svg")
 
 
@@ -77,6 +79,8 @@ if __name__ == "__main__":
     board_picture("tall", tall[0])
     board_picture("narrow", load("narrow")[0])
     board_picture("slim", load("slim")[0])
+    board_picture("deep", load("deep")[0])
+    board_picture("flat", load("flat")[0])
     b, t, k = load_seed(ROOT / "records/152/seed.json")
     c = Canvas(
         1496,

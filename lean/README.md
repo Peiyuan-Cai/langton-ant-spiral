@@ -80,6 +80,8 @@ for grid checks, post-build verification and the scope of each result.
 |---|---|
 | `RecordSeed` | [Smaller input reaching the reference spiral](../records/README.md) |
 | `Suffix` | [Sharp cost for a reference turn suffix](../bounds/SHARP.md) |
+| `FlatSeed` | [A 126-cell start for the two-unit wide spiral](../rectangles/flat/README.md) |
+| `DeepSeed` | [A 127-cell start for the one-unit wide spiral](../rectangles/deep/README.md) |
 | `SlimSeed` | [A 134-cell start after two contractions](../rectangles/slim/README.md) |
 | `NarrowSeed` | [A 137-cell start for the tall spiral](../rectangles/narrow/README.md) |
 | `RectResults` | [Independent axis lengths, turn sequences and two rectangular examples](../RECTANGULAR.md) |

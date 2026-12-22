@@ -22,14 +22,14 @@ def draw(name):
         (later, 191, t + elapsed, "Twenty laps later", f"{len(later.black):,} black cells"),
     )):
         left = 28 + 500 * col
-        require(board.heading == 0, "Expected a north-facing head")
+        require(col == 0 or board.heading == 0, "Expected a north-facing head")
         c.text(left, 43, title, 28, INK, 700)
         c.text(left, 81, f"Step {time:,}   ·   {span} × {span} cells", 20, SOFT)
         colors = [(INK, board.black)]
         if col == 1:
             require(target <= board.black, "A required black site is white")
             colors.append((TEAL, target))
-        c.field(left, 106, 456, span, colors, board.pos)
+        c.field(left, 106, 456, span, colors, board.pos, heading=board.heading)
         c.text(left + 228, 605, note, 20, TEAL if col == 1 else INK, 700, "middle")
     c.save(f"{name}-growth.svg")
 
@@ -37,3 +37,5 @@ def draw(name):
 if __name__ == "__main__":
     draw("narrow")
     draw("slim")
+    draw("deep")
+    draw("flat")

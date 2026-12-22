@@ -6,9 +6,11 @@ and two changes of the starting pose reduced this seed to 138 marks. A second
 contraction from a 135-mark rectangular donor first gives 212
 marks and then a 134-mark seed in the new family. Repeating the
 compression from an intermediate 135-mark state reaches a square family
-two layers before the original paper grid. This gives the **133-mark
-seed** after 69 more local changes. All three constructions and one
-single-half example are reproducible here.
+two layers before the original paper grid. This gives a 133-mark seed
+after 69 more local changes. One more vertical compression, then
+45 changes, gives a 127-mark rectangular seed. A donor substitution,
+another compression and 49 changes give a **126-mark rectangular seed**.
+All five constructions and one single-half example are reproducible here.
 
 ## Run
 
@@ -23,16 +25,26 @@ c++ -O2 -std=c++20 search.cpp -o work/search
 python3 -B demo.py "$GRID" work --search work/search
 python3 -B short.py work
 python3 -B square.py "$GRID" work --search work/search
+python3 -B third.py "$GRID" work --search work/search
+python3 -B fourth.py "$GRID" work --search work/search
 ```
 
 The first command rebuilds comparison masks from the 741-mark grid
-and replays the first five half-board witnesses. The two commands with
-`--search` reproduce seven half-board witnesses in total and compare
+and replays the first five half-board witnesses. The four commands with
+`--search` reproduce eleven half-board witnesses in total and compare
 them byte for byte with the stored ones. For a Python-only replay, omit
 the compiler and the second invocation of `demo.py`, then drop the
-`--search work/search` argument from `square.py`.
+`--search work/search` argument from `square.py`, `third.py` and `fourth.py`.
 
-The file `work/square133.json` is suitable for direct comparison using
+The file `work/fourth126.json` uses rectangular indices `x=2`, `y=0` at
+step 23,405. Its earlier signed comparison is at step 14,221 as recorded
+in `work/fourth126.in`.
+
+The file `work/third127.json` uses rectangular indices `x=1`, `y=0` at
+step 22,269. The initial board in `work/third127.in` is identical and
+the time in its header is the earlier signed comparison step 15,381.
+
+The intermediate file `work/square133.json` is suitable for direct comparison using
 the repository checker. It uses the original 741-mark pose at step
 20,637. The corresponding `work/square133.in` uses the earlier signed
 pose at step 16,045.
@@ -123,7 +135,7 @@ the reference lap theorem and the applicable footprint argument.
 ```text
 search GOAL DONOR OUT AXIS SIDE CUT CENTER GAP WIDTH ALLOWANCE EXTRA BUDGET
     [LENGTH FREE_BLACK BEGIN1 END1 BEGIN2 END2 [CHECK_DEMAND
-      [EARLY EARLY_LENGTH BONUS QUOTA [BEGIN END ...]]]]
+      [EARLY EARLY_LENGTH BONUS QUOTA [BEGIN END ...] [--allow-free]]]]
 ```
 
 * AXIS is 0 for vertical shortening and 1 for horizontal shortening.
@@ -157,6 +169,8 @@ search GOAL DONOR OUT AXIS SIDE CUT CENTER GAP WIDTH ALLOWANCE EXTRA BUDGET
   excursion of at least 252 departures intersecting a focus interval.
   The optional BEGIN END pairs append additional half-open intervals.
   The projected cache still uses the shorter nominal length throughout.
+  A trailing `--allow-free` flag also permits early connectors at
+  unrestricted colors, after a first attempt to retain the donor turn.
 * The search is heuristic. The cache stores 64-bit signatures of colors on
   a predicted earlier footprint and the smallest current cost seen. It
   estimates which short excursions will remain intact. It can discard
@@ -288,3 +302,63 @@ heading north. At step 20,637 there are 1,215 differences. The
 projection closure has 1,841 sites and is disjoint from the 1,277-site
 first lap footprint. This last comparison is at lap zero and requires
 only the original square footprint theorem.
+
+
+## A third vertical compression
+
+The 133-mark intermediate board still has a usable split between
+`x = −2` and `x = −1` at threshold 8. Keep that split and try one
+further vertical reduction. The west half reaches 62 marks using
+eight direct jumps. On the east side, allow an early connector of
+at most 25 steps on either kind of cell. This gives 110 marks with
+18 edits. Both halves have 45 excursions. Their delays are −404
+and −832, respectively.
+
+The merged seed `work/third172.in` starts at (18,−1) heading east.
+At step 14,809 the ant reaches (−4,34) heading north. This is the
+(−2,−3) signed comparison. Each row of `third_reductions.txt` uses the
+same format as `short_reductions.txt` and is checked by a fresh replay.
+The local trajectory changes leave the starting pose fixed. After 45
+edits the board has 127 initial marks. The final edit removes (13,4)
+and (13,7) from a 129-mark intermediate board.
+
+Every initial mark is read by step 9,994. The signed comparison now
+occurs at step 15,381. Three further laps of lengths 2,168, 2,296
+and 2,424 reach (−10,40) facing north at step 22,269. At this (1,0)
+rectangular comparison the board contains 2,026 black cells. Its
+1,269 differences from the 757-mark comparison board map to 1,220
+projected cells. Their closure contains 1,676 sites and avoids the
+first lap footprint. The infinite conclusion for this last seed uses
+the rectangular comparison argument.
+
+
+## A fourth vertical compression with a donor change
+
+The additional step here is to alter the donor **before** applying the
+compression. Starting with the 127-mark board, delete (−9,19) and add
+(−9,17), (−9,20) and (−6,20). The resulting donor has 129 marks.
+It passes the same signed comparison at the same time, 15,381.
+The boundary crossing times can change, but the full ordered list of
+103 entrance and exit events at the line between `x = −2` and `x = −1`
+is identical. The script checks each event by comparing the directed
+pair of poses on its two sides. The changes are all west of the line.
+Consequently the east trajectory within each individual excursion is
+unchanged, by determinism.
+
+This permits us to keep an east solution while looking for a more
+economical west solution among many donors. The retained east half
+has 85 marks, the new west half 88. Their respective delays are −404
+and −400 steps. With the same threshold 8, the combined 173-mark board
+reaches (−4,32) facing north at step 14,577. The starting pose is (18,−3)
+facing east.
+
+The 49 local edits in `fourth_reductions.txt` give the 126-mark seed.
+Each record uses the same toggle format as the preceding lists. The
+last change toggles (1,−3), (1,1), (3,−7) and (3,−5).
+All marks have been read by step 9,390. The signed (−2,−4) comparison
+is at step 14,221. Four further laps of lengths 2,104, 2,232, 2,360
+and 2,488 lead to the (2,0) comparison at step 23,405. The ant is
+then at (−12,40) facing north. The 2,069 black marks differ from
+the 773-mark comparison board at 1,296 sites. Their projected
+difference set contains 1,193 cells and its closure has 1,504 sites,
+disjoint from the first lap footprint.
