@@ -1,29 +1,29 @@
-# A 164-cell seed for the square spiral
+# A 163-cell seed for the square spiral
 
-[Coordinates](164/seed.json) · [Text grid](164/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
+[Coordinates](163/seed.json) · [Text grid](163/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
 
 The ant starts at $(23, 5)$ facing north on a white cell.
 It turns right on white or left on black, flips the cell, then moves one
 unit. All unlisted sites are white. The grid is 63 rows by 55 columns.
 Row $i$ and column $j$, counted from zero, give $(j-26,34-i)$.
 
-After **24,854** moves the ant and Gundersen's reference at step
+After **25,614** moves the ant and Gundersen's reference at step
 **5,104** both face north at $(-12, 44)$. This is the beginning of
-reference lap 2. Their boards differ at 1,343 cells. Applying the partner
-map 2 times gives 1,139 sites. The closure under further applications
-contains 1,774 sites and misses all 1,277 first-lap sites. Thus none of
+reference lap 2. Their boards differ at 1,392 cells. Applying the partner
+map 2 times gives 1,177 sites. The closure under further applications
+contains 1,807 sites and misses all 1,277 first-lap sites. Thus none of
 the differences can be read in any future lap. The [comparison argument](../README.md#why-the-spiral-continues-forever)
 works with the appropriate power of the partner map for each lap.
 
 For these two trajectories the common turn sequence actually begins at
-steps 22,277 and 2,527. The preceding turns differ. Two different lags
+steps 23,743 and 3,233. The preceding turns differ. Two different lags
 would make the reference eventually periodic. This refinement uses a
 finite trace comparison in addition to the theorem at the lap boundary.
 
-All initial black cells are read in the first 19,034 steps.
+All initial black cells are read in the first 19,198 steps.
 `RecordSeed.prefix_bound` proves that any board producing that exact prefix
-requires at least 164 initial black cells. A different prefix could use fewer.
-The unconditional result here is an **upper bound of 164**. The global
+requires at least 163 initial black cells. A different prefix could use fewer.
+The unconditional result here is an **upper bound of 163**. The global
 minimum is unknown.
 
 ## Reproduce the checks
@@ -31,7 +31,7 @@ minimum is unknown.
 Run from the repository root. The Python checks use the standard library.
 
 ```sh
-python3 verify.py records/164/seed.json
+python3 verify.py records/163/seed.json
 python3 records/check.py --windows
 python3 records/prove.py --check
 python3 -m unittest discover -s tests -v
@@ -43,7 +43,7 @@ check the earliest matching turns, the coordinate list, text grid, replay
 checkpoints and projected guard. Negative cases include deleting the last
 initial mark read and changing the comparison time.
 
-The 164-cell target was built with Lean 4.19.0. We checked its root source
+The 163-cell target was built with Lean 4.19.0. We checked its root source
 again after compilation at trust level zero, proved the text grid statement
 and checked the declaration inventory. No theorem was skipped and no
 local logical axiom was found.
@@ -77,7 +77,7 @@ infinite future.
 
 Each row links to the initial board and all changes from the named parent.
 `T` counts moves until the comparison. The final column counts the moves
-needed to read every initial black cell. All 97 changes have been checked
+needed to read every initial black cell. All 117 changes have been checked
 by reconstructing the board and certifying its join independently.
 
 | Cells | Parent | Edits | T | Lap | Differences | Closure | All read by |
@@ -91,6 +91,7 @@ by reconstructing the board and certifying its join independently.
 | [166](166/seed.json) | 167 | [10](166/history.jsonl) | 24,958 | 2 | 1,349 | 1,763 | 19,138 |
 | [165](165/seed.json) | 166 | [1](165/history.jsonl) | 25,258 | 2 | 1,340 | 1,767 | 19,438 |
 | [164](164/seed.json) | 165 | [12](164/history.jsonl) | 24,854 | 2 | 1,343 | 1,774 | 19,034 |
+| [163](163/seed.json) | 164 | [20](163/history.jsonl) | 25,614 | 2 | 1,392 | 1,807 | 19,198 |
 
 ![Changes in population and duration on the path to the latest seed](../figures/research-edits.svg)
 

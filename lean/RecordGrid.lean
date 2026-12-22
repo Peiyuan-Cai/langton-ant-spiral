@@ -7,7 +7,7 @@ set_option Elab.async false
 set_option maxHeartbeats 500000000
 set_option maxRecDepth 200000
 
-private def raw : List Char := (include_str "../records/164/board.txt").toList
+private def raw : List Char := (include_str "../records/163/board.txt").toList
 private def readRows : Nat → List Char → List (List Char)
   | 0, _ => []
   | t+1, text => text.take 56 :: readRows t (text.drop 56)
@@ -43,7 +43,7 @@ theorem board_eq : board = RecordSeed.candidate.board := by
   simp only [SmallSeed.Data.board, List.mem_toFinset, List.mem_map, Finset.mem_image]
 
 theorem statement :
-    board.card = 164 ∧ (0,0) ∉ board ∧
+    board.card = 163 ∧ (0,0) ∉ board ∧
     (∀ T P : Nat, 0 < P → ∃ t ≥ T, turn (run board t) ≠ turn (run board (t+P))) ∧
     ¬ ∃ T r : Nat, r < 104 ∧ ∀ j : Nat, w[(r+j)%104]? = some (turn (run board (T+j))) := by
   rw [board_eq]
