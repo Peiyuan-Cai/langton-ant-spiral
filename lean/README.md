@@ -86,6 +86,8 @@ for grid checks, post-build verification and the scope of each result.
 | `RectXYOptimal`, `RectXYStartup` | [Exact demand by phase and sharp cost after any delay](../bounds/RECT_OPTIMAL.md) |
 | `RectXYFrontier` | [Obstruction to empty connectors](../bounds/FRONTIER.md) |
 | `RectXYPeriod`, `RectXYSigned` | [Nine base cases and the signed extension](../bounds/PERIOD.md) |
+| `RectXYEdge` | [Sharp costs, minimizing offsets and suffix classes for every signed pair](../bounds/EDGE_LEAN.md) |
+| `RectXYDistinct.Equivalence` | [When two verified trajectories have a common infinite suffix](../bounds/EDGE_LEAN.md#suffix-classes-and-their-exact-costs) |
 | `Isolation` | [A population bound using isolated black cells](../bounds/isolation/README.md) |
 
 The additional commands to replay local declarations use the same

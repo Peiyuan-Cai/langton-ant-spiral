@@ -224,9 +224,10 @@ calculation](FRONTIER.md).
   immediate optima and the phase-89 example in Lean for $u,v\ge2$,
   equivalently $x,y\ge-6$. Its `example539` is a concrete existence
   theorem for a 539-mark aperiodic turn sequence.
-* The [additional finite checks](rect_period.py) include the boundary
-  cases where either $u$ or $v$ is 0 or 1. The [startup theorems for
-  nonnegative parameters](RECT_OPTIMAL.md) have separate Lean proofs.
+* [RectXYEdge](EDGE_LEAN.md) handles the remaining eight base
+  pairs, extends the entrance and phase bounds to every $u,v\ge0$,
+  and proves the sharp costs for arbitrary startups. The earlier
+  [Python computation](rect_period.py) remains an independent check.
 
 To check the formal statements, run the following from the repository root.
 

@@ -18,7 +18,7 @@ private def inspectTarget (target : Name) : IO Unit := do
   for name in env.header.moduleNames, md in env.header.moduleData do
     unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
     `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
-    `RectXYFrontier, `RectXYOptimal, `RectXYStartup].any (fun p => p.isPrefixOf name) do continue
+    `RectXYFrontier, `RectXYOptimal, `RectXYStartup, `RectXYEdge].any (fun p => p.isPrefixOf name) do continue
     count := count + 1
     for c in md.constants do
       total := total + 1
@@ -58,4 +58,6 @@ def main (args : List String) : IO Unit :=
   | ["RectXYFrontier"] => inspectTarget `RectXYFrontier
   | ["RectXYOptimal"] => inspectTarget `RectXYOptimal
   | ["RectXYStartup"] => inspectTarget `RectXYStartup
+  | ["RectXYEdge"] => inspectTarget `RectXYEdge
+  | ["RectXYDistinct.Equivalence"] => inspectTarget `RectXYDistinct.Equivalence
   | _ => throw (IO.userError "Expected a supported Lean library target")

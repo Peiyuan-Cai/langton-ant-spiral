@@ -9,7 +9,7 @@ open Lean
 private def localModule (n : Name) : Bool :=
   [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
     `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
-    `RectXYFrontier, `RectXYOptimal, `RectXYStartup].any (fun p => p.isPrefixOf n)
+    `RectXYFrontier, `RectXYOptimal, `RectXYStartup, `RectXYEdge].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
@@ -58,7 +58,17 @@ private def verifyAll (target : Name) : IO Unit := do
        `cardinality, `initial_color, `prefix_bound]
   let rectGoals : List Name := [`verified, `cardinality, `initial_color, `joined,
     `laps, `nonperiodic, `not_highway, `counterexample]
-  let requested := if target == `RectXYSigned then
+  let requested := if target == `RectXYEdge then
+      [`RectXY.Period.Edge.sharp, `RectXY.Period.Edge.best_offsets,
+       `RectXY.Period.Edge.startup_sharp, `RectXY.Period.Edge.entrance_sharp,
+       `RectXY.Period.Edge.example475, `RectXY.Period.Edge.example474,
+       `RectXY.Period.Edge.same_iff, `RectXY.Period.Edge.suffix_index,
+       `RectXY.Period.Edge.class_cost, `RectXY.Period.Edge.class_best,
+       `RectXY.Period.Edge.startup_test, `RectXY.Period.Edge.class_witness,
+       `RectXY.Period.Edge.first_release, `RectXY.Period.Edge.necessary_release]
+    else if target == `RectXYDistinct.Equivalence then
+      [`RectXY.Joined.match_iff, `RectXY.Joined.common_iff]
+    else if target == `RectXYSigned then
       [`RectXY.Period.sharp, `RectXY.Period.example539]
     else if target == `RectXYPeriod then
       [`RectXY.Period.as_grammar, `RectXY.Period.initial, `RectXY.Period.next,
@@ -105,4 +115,6 @@ def main (args : List String) : IO Unit :=
   | ["RectXYFrontier"] => verifyAll `RectXYFrontier
   | ["RectXYOptimal"] => verifyAll `RectXYOptimal
   | ["RectXYStartup"] => verifyAll `RectXYStartup
+  | ["RectXYEdge"] => verifyAll `RectXYEdge
+  | ["RectXYDistinct.Equivalence"] => verifyAll `RectXYDistinct.Equivalence
   | _ => throw (IO.userError "Expected a supported Lean library target")

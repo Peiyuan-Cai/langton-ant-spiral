@@ -173,7 +173,7 @@ parameters. The optional `--cover` advances the checkpoint until every
 initial black site has been read.
 
 [RectXYFrontier.lean](../lean/RectXYFrontier.lean) formalizes the empty
-slot obstruction. The signed feasibility direction and signed cost
-bounds use the mathematical reduction above plus
-[rect_frontier.py](rect_frontier.py). See also the [reduction to nine laps](PERIOD.md) and its
-[formal statements](PERIOD.md#formal-scope).
+slot obstruction. The [nine-case reduction](PERIOD.md) and the
+[complete signed proof](EDGE_LEAN.md) now certify feasibility and the
+sharp costs in Lean as well. [rect_frontier.py](rect_frontier.py)
+provides an independent finite check.
