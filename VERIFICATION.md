@@ -23,6 +23,20 @@ The build passed, including a rebuild in a separate directory with only the pinn
 
 The project uses no `sorry`, `admit`, `native_decide` or added axioms. The prefix bound is conditional on reproducing the first 19,734 turns. The nonperiodicity theorem has no assumption about a future trajectory.
 
+## Checks after compilation
+
+From the `lean` directory, run these three additional checks after `lake build`. Each is independent of the Python generator. Use an absolute path for the first command so Lean can locate the parent directory of the text grid.
+
+```sh
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 "$PWD/GridAudit.lean"
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run Inventory.lean
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run KernelAudit.lean
+```
+
+1. [GridAudit.lean](lean/GridAudit.lean) reads [board.txt](board.txt) directly. Lean checks the header, all 67 rows and the alphabet. Each black square in row $i$ and column $j$ becomes $(j-54,29-i)$ in the frame with the ant at the origin. `GridAudit.board_eq` identifies this set with the one used by the proof. `GridAudit.statement` proves the population, white starting square, nonperiodicity and highway exclusion for the text file itself. In a separate negative test, moving one mark a single cell while keeping the count at 173 caused the equality check to fail.
+2. [Inventory.lean](lean/Inventory.lean) reads the compiled declarations in the 32 local modules imported through `SmallSeed`. The build contained 993 logical declarations, including 704 theorems. Lean also generated 1,168 unsafe or partial declarations for computation. No theorem was skipped, no logical declaration relied on any skipped entry, and no local logical axiom was present.
+3. [KernelAudit.lean](lean/KernelAudit.lean) creates a fresh environment with only the four direct Mathlib imports and their dependencies. For each project module in dependency order, it sends the logical declarations from the compiled modules to `Lean.Environment.replay`, compares their types and checks for the final theorems. This takes several minutes. It uses Lean’s own kernel a second time. Mathlib dependencies and the Lean implementation remain trusted.
+
 ## Finite checks
 
 Run from the repository root.

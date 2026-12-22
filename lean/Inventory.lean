@@ -1,0 +1,41 @@
+import Lean
+/-! Audit which declarations are eligible for kernel replay. No theorem
+may be skipped or depend on a skipped local declaration. -/
+open Lean
+
+def main : IO Unit := do
+  initSearchPath (← findSysroot)
+  let env ← importModules #[{ module := `SmallSeed }] {} (trustLevel := 0)
+  let mut count := 0
+  let mut total := 0
+  let mut n := 0
+  let mut names : NameSet := {}
+  let mut thms := 0
+  let mut compiler := 0
+  let mut ax := 0
+  let mut checked : Array ConstantInfo := #[]
+  let mut skips : NameSet := {}
+  for name in env.header.moduleNames, md in env.header.moduleData do
+    unless [`Challenge, `Corner, `SmallSeed].any (fun p => p.isPrefixOf name) do continue
+    count := count + 1
+    for c in md.constants do
+      total := total + 1
+      if names.contains c.name then throw <| IO.userError s!"Duplicate {c.name}"
+      names := names.insert c.name
+      if c.isUnsafe || c.isPartial then
+        if let .thmInfo _ := c then throw <| IO.userError s!"Omitted theorem {c.name}"
+        skips := skips.insert c.name
+        if let .axiomInfo _ := c then compiler := compiler+1
+        n := n+1
+        continue
+      checked := checked.push c
+      match c with
+      | .thmInfo _ => thms := thms + 1
+      | .axiomInfo _ => ax := ax + 1
+      | _ => pure ()
+  for c in checked do
+    for d in c.getUsedConstantsAsSet do
+      if skips.contains d then throw <| IO.userError s!"{c.name} depends on skipped {d}"
+  if ax != 0 then throw <| IO.userError "Found a local logical axiom"
+  IO.println s!"Safe axioms: {ax}. Unsafe compiler placeholders: {compiler}. No skipped theorem and no dependencies on skipped declarations."
+  IO.println s!"{count} modules. {total} declarations. {total-n} safe, {thms} of them theorems. {n} partial or unsafe."

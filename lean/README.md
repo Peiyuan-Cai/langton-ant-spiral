@@ -20,6 +20,10 @@ python3 make_input.py ../seed.json --check
 
 Running the generator without `--check` rewrites the input, checkpoints and theorems for a new candidate. Review any changes before rebuilding.
 
+## Optional audit after the build
+
+[GridAudit.lean](GridAudit.lean) independently checks the text grid and proves the theorem for that file. [Inventory.lean](Inventory.lean) checks the logical dependencies and [KernelAudit.lean](KernelAudit.lean) replays the proof terms in a fresh kernel environment. See the [commands and expected results](../VERIFICATION.md#checks-after-compilation).
+
 ## What the theorems say
 
 | Name in `SmallSeed` | Statement |

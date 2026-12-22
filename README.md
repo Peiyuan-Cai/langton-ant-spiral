@@ -1,4 +1,14 @@
-# A 173-cell seed for Langton’s ant
+# Searching for smaller spiral seeds
+
+This is the research branch. The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main) stays on `main`. All coordinates, proof inputs and diagrams below refer to that release unless a different seed is named.
+
+## Research results
+
+- [Post-build Lean checks](VERIFICATION.md#checks-after-compilation) identify the exact text grid with the formal input and replay the proof terms in a fresh kernel environment.
+- [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
+- [Community comparisons](sources/README.md) reproduce the reference and the smaller inputs that motivated the search.
+
+## A 173-cell seed for Langton’s ant
 
 One ant starts on a white cell with **173 black cells** on the infinite square lattice. It eventually follows an expanding square spiral. Its turns have **no positive eventual period**, so it never settles into the standard 104-step highway.
 
@@ -27,7 +37,7 @@ cd lean
 lake build
 ```
 
-The first build needs network access for dependencies. The [Lean guide](lean/README.md) describes the proof and [verification record](VERIFICATION.md) lists the expected results. The theorem [`SmallSeed.counterexample`](lean/SmallSeed/Verified.lean) proves the count and the infinite conclusion together. The formal proof includes the reference spiral theorem.
+The first build needs network access for dependencies. The [Lean guide](lean/README.md) describes the proof and [verification record](VERIFICATION.md) lists the expected results. The theorem [`SmallSeed.counterexample`](lean/SmallSeed/Verified.lean) proves the count and the infinite conclusion together. The formal proof includes the reference spiral theorem. [Additional checks](VERIFICATION.md#checks-after-compilation) let you verify the text grid in Lean and replay the compiled proof terms in a fresh kernel environment.
 
 ## Run the ant
 
