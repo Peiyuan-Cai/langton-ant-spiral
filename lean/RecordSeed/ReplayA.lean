@@ -8,18 +8,18 @@ set_option maxRecDepth 200000
 set_option maxHeartbeats 500000000
 
 theorem ant0 : drive 2048 candidate.start.beginPose candidate.before candidate.before =
-    some (((-19, 11), (0, -1)), ant0Board, ant0Pending) := by
+    some (((-11, 23), (0, 1)), ant0Board, ant0Pending) := by
   apply Fast.sound (p:=8988) (d:=0)
   decide +kernel
 
-theorem ant4 : drive 2048 ((17, 13), (0, 1)) ant3Board ant3Pending =
-    some (((-27, -25), (0, 1)), ant4Board, ant4Pending) := by
-  apply Fast.sound (p:=10014) (d:=0)
+theorem ant4 : drive 2048 ((11, 7), (0, 1)) ant3Board ant3Pending =
+    some (((19, -21), (0, -1)), ant4Board, ant4Pending) := by
+  apply Fast.sound (p:=9234) (d:=0)
   decide +kernel
 
-theorem ant8 : drive 2048 ((27, 5), (0, 1)) ant7Board ant7Pending =
-    some (((-5, -29), (0, 1)), ant8Board, ant8Pending) := by
-  apply Fast.sound (p:=8992) (d:=0)
+theorem ant8 : drive 2048 ((19, 5), (0, 1)) ant7Board ant7Pending =
+    some (((11, -19), (0, 1)), ant8Board, ant8Pending) := by
+  apply Fast.sound (p:=8984) (d:=0)
   decide +kernel
 
 theorem ref1 : drive 2048 ((38, 32), (0, -1)) ref0Board ref0Pending =

@@ -116,3 +116,28 @@ cmp "$w/ba163.in" "$w/163.in"
 
 The first export command generates `contract-167-1.in` by applying the
 four strips to the 167-cell board.
+
+## From 163 to 159
+
+At this stage we added [two small lists](../search/hints/) of proposals
+from earlier searches on the 163-cell board. The files contain 70 rows.
+After validation and deduplication the pool consists of the original
+board and 48 alternatives. These proposals influence the sampling order.
+The winning chain itself begins at the 163-cell board and contains 45
+edits, with no imported ancestor.
+
+```sh
+"$w/archive" "$w/741.in" "$w/163.in" 2 "$w/rd" 13074 89344 6 34000 \
+    search/hints/tu.arc search/hints/tx.arc
+for n in 162 161 160 159; do
+    cmp "$w/rd$n.in" "$w/$n.in"
+done
+```
+
+Keep the order of the two files. Each row gives an ID, black count, delay,
+two placeholders, the number of trigger pairs (zero in these files),
+a count of changes and the sites toggled relative to the 163-cell board.
+A site $(x,y)$ is encoded as $128(y+64)+x+64$. The first 159-cell
+solution appeared at iteration 13,073, counting from zero. The
+[recorded changes](README.md#how-the-search-progressed) are sufficient
+to check each board without rerunning this search.
