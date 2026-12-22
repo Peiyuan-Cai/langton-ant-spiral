@@ -24,6 +24,13 @@ Running the generator without `--check` rewrites the input, checkpoints and theo
 
 [GridAudit.lean](GridAudit.lean) independently checks the text grid and proves the theorem for that file. [Inventory.lean](Inventory.lean) checks the logical dependencies and [KernelAudit.lean](KernelAudit.lean) replays the proof terms in a fresh kernel environment. See the [commands and expected results](../VERIFICATION.md#checks-after-compilation).
 
+## An optional target for the smallest research seed
+
+Build [RecordSeed.lean](RecordSeed.lean) with `lake build RecordSeed`.
+The [research log](../records/README.md) gives the new count, exact
+comparison time, post-build checks and instructions for selecting earlier
+boards. The default `lake build` still proves the 173-cell result.
+
 ## An optional target for bounds
 
 [Suffix.lean](Suffix.lean) proves a bound for an arbitrary initial board that eventually follows the reference turn sequence. It also certifies the matching examples. Rebuild it with `lake build Suffix`. The [proof guide and audit commands](../bounds/SHARP.md) give the quantifiers and explain why a long startup can evade the lower bound for an immediate join.

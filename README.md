@@ -1,6 +1,17 @@
 # Searching for smaller spiral seeds
 
-This is the research branch. The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main) stays on `main`. All coordinates, proof inputs and diagrams below refer to that release unless a different seed is named.
+The smallest seed certified on this branch has **170 initial black cells**.
+It follows the expanding square spiral after a finite startup. Its turns
+have no positive eventual period, so the ant never settles into a 104-step
+highway. The least possible number of black cells remains open.
+
+[Coordinates](records/170/seed.json) · [Text grid](records/170/board.txt) · [Lean proof](lean/RecordSeed.lean) · [Checks and edit history](records/README.md) · [Initial board](figures/current.svg)
+
+![Initial changes in paper coordinates and two stages of the new spiral](figures/research.svg)
+
+The first panel compares the locations of the marks in paper coordinates.
+The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
+stays on `main`. Its files at the repository root and its paper are preserved here.
 
 ## Research results
 

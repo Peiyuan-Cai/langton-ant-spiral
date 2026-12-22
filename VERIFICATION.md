@@ -1,5 +1,7 @@
 # Verification record for the 173-cell board
 
+For the latest research board, see the [separate verification record](records/README.md#reproduce-the-checks).
+
 Checked on 22 December 2026 on x86-64 Linux. The results below distinguish the mathematical proof, checks on the published files and the optional search. They apply to the files in [CHECKSUMS.sha256](CHECKSUMS.sha256).
 
 ## Lean 4

@@ -13,6 +13,9 @@ name = "Corner"
 name = "SmallSeed"
 
 [[lean_lib]]
+name = "RecordSeed"
+
+[[lean_lib]]
 name = "Suffix"
 
 [[require]]

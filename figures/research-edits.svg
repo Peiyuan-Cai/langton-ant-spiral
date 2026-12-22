@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1260" height="530" viewBox="0 0 1260 530" role="img">
+<title>How the search moved between certified boards</title><desc>Each point represents one verified initial board. A lower count can take more steps.</desc>
+<rect width="100%" height="100%" fill="white"/>
+<text x="32" y="42" font-family="DejaVu Sans, Arial, sans-serif" font-size="29" font-weight="700" fill="#112437" text-anchor="start" letter-spacing="0">173 to 170 black cells in 30 edits</text>
+<text x="32" y="79" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" font-weight="400" fill="#52687a" text-anchor="start" letter-spacing="0">The count increased on 11 edits. The lower panel tracks the time to the comparison pose.</text>
+<text x="32" y="118" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#112437" text-anchor="start" letter-spacing="0">Initial black cells</text>
+<path d="M139 263.0L1188 263.0" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="269.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">170</text>
+<path d="M139 211.8L1188 211.8" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="217.8" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">172</text>
+<path d="M139 135.0L1188 135.0" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="141.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">175</text>
+<path d="M139.00 186.20L173.97 186.20L208.93 160.60L243.90 135.00L278.87 211.80L313.83 186.20L348.80 186.20L383.77 160.60L418.73 135.00L453.70 186.20L488.67 160.60L523.63 186.20L558.60 160.60L593.57 186.20L628.53 160.60L663.50 186.20L698.47 211.80L733.43 186.20L768.40 211.80L803.37 237.40L838.33 211.80L873.30 237.40L908.27 237.40L943.23 237.40L978.20 237.40L1013.17 237.40L1048.13 237.40L1083.10 211.80L1118.07 211.80L1153.03 237.40L1188.00 263.00" fill="none" stroke="#007d71" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="139.0" cy="186.2" r="5.5" fill="#007d71"/>
+<circle cx="1188.0" cy="263.0" r="5.5" fill="#007d71"/>
+<text x="32" y="314" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="700" fill="#112437" text-anchor="start" letter-spacing="0">Steps to comparison</text>
+<path d="M139 437.0L1188 437.0" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="443.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">25,354</text>
+<path d="M139 384.0L1188 384.0" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="390.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">25,860</text>
+<path d="M139 331.0L1188 331.0" fill="none" stroke="#d1dce2" stroke-width="1"/>
+<text x="123" y="337.0" font-family="DejaVu Sans, Arial, sans-serif" font-size="17" font-weight="400" fill="#52687a" text-anchor="end" letter-spacing="0">26,366</text>
+<path d="M139.00 353.21L173.97 354.04L208.93 349.43L243.90 343.57L278.87 331.00L313.83 437.00L348.80 421.08L383.77 413.96L418.73 411.44L453.70 430.30L488.67 430.30L523.63 429.04L558.60 428.20L593.57 427.36L628.53 423.17L663.50 424.85L698.47 415.21L733.43 411.02L768.40 412.28L803.37 395.94L838.33 387.14L873.30 385.89L908.27 402.64L943.23 338.12L978.20 359.49L1013.17 357.81L1048.13 395.94L1083.10 392.59L1118.07 408.09L1153.03 355.72L1188.00 370.80" fill="none" stroke="#144d75" stroke-width="3.2" stroke-linejoin="round"/>
+<circle cx="139.0" cy="353.20553359683794" r="5.5" fill="#144d75"/>
+<circle cx="1188.0" cy="370.802371541502" r="5.5" fill="#144d75"/>
+<text x="139.0" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">0</text>
+<text x="313.83333333333337" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">5</text>
+<text x="488.6666666666667" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">10</text>
+<text x="663.5" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">15</text>
+<text x="838.3333333333334" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">20</text>
+<text x="1013.1666666666666" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">25</text>
+<text x="1188.0" y="475" font-family="DejaVu Sans, Arial, sans-serif" font-size="18" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">30</text>
+<text x="663.5" y="512" font-family="DejaVu Sans, Arial, sans-serif" font-size="19" font-weight="400" fill="#52687a" text-anchor="middle" letter-spacing="0">Edit number</text>
+</svg>

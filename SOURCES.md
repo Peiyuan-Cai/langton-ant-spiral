@@ -31,6 +31,7 @@ Davi Arthur Muller, [*Langton’s ant spirals*](https://github.com/SyntaxDavi/la
 - [`sources/muller233.txt`](sources/muller233.txt) reproduces [`boards/square_233.txt`](https://github.com/SyntaxDavi/langtons-ant-spirals/blob/9695aa2a780357680e928ee99c41905997bf317e/boards/square_233.txt) byte for byte. Muller licenses the board under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), as stated in the [upstream license section](https://github.com/SyntaxDavi/langtons-ant-spirals/blob/9695aa2a780357680e928ee99c41905997bf317e/README.md#licence).
 - **Changes made here.** We translated row and column indices to $(j-29,36-i)$, checked the original 233 cells against lap 3 at step 26,458, and changed the initial colours in [290 recorded edits](search/history.jsonl). Relative to the original, 103 black cells remain, 130 were removed and 70 were added. The resulting board appears in the JSON, grid, Lean input, figures and note. The log also describes intermediate adaptations. The original attribution applies throughout.
 - The proof of the 173-cell board uses Gundersen’s theorem directly. It does not require the claims about other spiral families.
+- The [research seeds](records/README.md) continue the adaptation of Muller’s board. Each folder includes a change log from its named parent. The license and attribution for the source board also apply to those data, the generated proof inputs and the diagrams.
 
 ## Ellwood
 
