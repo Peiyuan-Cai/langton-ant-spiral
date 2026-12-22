@@ -19,7 +19,8 @@ the minimum at another phase does not constrain a different grammar.
 
 A concrete corollary proves the existence of an aperiodic 474-cell
 example that joins the smallest spiral at offset 89 after two right
-turns. Much smaller examples with longer startups
+turns. The [short startup enumeration](RECT_DELAY.md) reaches 468 cells
+with 76 preliminary turns. Much smaller examples with longer startups
 are consistent with these results. The inequality gives no positive
 unconditional lower bound on $N$ when $T$ can be arbitrarily large.
 

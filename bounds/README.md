@@ -7,10 +7,12 @@ Each bound addresses a specific class of starting boards or trajectories. None g
 - [A sharp tradeoff](SHARP.md) gives $2N+T\geq1462$ and at least 731 black cells at the join for **any** startup time $T$ followed by an exact reference suffix. Lean proves both inequalities and two examples attaining equality.
 - [Shorter rectangles](FRONTIER.md) allow either axis to shrink by eight connector units. A [reduction to nine cases](PERIOD.md) and [Lean proofs](EDGE_LEAN.md) give exact costs for the whole family. At the smallest square, an immediate match needs at least 485 marks at the entrance or 475 at the cheapest phase. After $T$ preliminary steps, the sharp bound for any signed rectangle and any phase is $2N+T\ge950+32(x+y+16)$.
 - [The last disagreement](RELEASE.md) distinguishes the earliest possible join from later comparison times. A [splice test](SLIDING.md) uses this to avoid repeating the same cut. In reverse search, [128 of the 129 types](FORCED.md) force a fixed string of turns independent of the two side lengths.
+- [Exact minima through 96 steps](RECT_DELAY.md) reach **468 cells** at step 76 if any phase of any signed rectangle is allowed. A [longer startup with 271 cells](signed/README.md) reaches the smallest square at its entrance.
+- [Row and column charges](CIRCULATION.md) constrain every finite trajectory. Combining them with isolation counts gives [bounds for sparse starts](CHARGES.md). For example, $3N+T\ge1140$ for a match to a signed rectangle with $N\le472$.
 - [Counting isolated sites](isolation/README.md) gives $11\Delta B+4\Delta I\le5n+40$ for every interval of $n$ steps. Here $B$ is the black population and $I$ counts black cells without a black edge neighbor. Lean verifies the interval bound and sharp constant. A separate finite calculation proves $11N+4I(0)+5T\ge8348$, hence $3N+T\ge1670$, when the turn suffix matches the original spiral.
 - The search below allows a **bounded startup** before following an exact suffix. The phase, position and heading at the join may vary. A long startup can make the initial population much smaller. This explains why the bounds coexist with the 173-cell example.
 
-## An exact search for startup budgets up to 96
+## The original square with startup budgets up to 96
 
 Let $a$ be the reference turn sequence. For a budget $D$, minimize the initial black count over finite boards for which there are $0\le d\le D$ and $t\ge0$ such that the turn at every time $d+j$ equals $a(t+j)$. A rotation and translation put the new ant at the reference pose at time $t$. Both transformations preserve the rule and the black count.
 
