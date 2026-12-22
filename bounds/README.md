@@ -1,9 +1,10 @@
 # What the lower bounds cover
 
-There are three different constraints here. They address distinct questions about the published examples. None gives the minimum over all possible finite starting boards.
+Each bound addresses a specific class of starting boards or trajectories. None gives the minimum over all possible finite starting boards.
 
 - [Deletion tests](DELETIONS.md) exclude the 863,097 pure deletions of one, two or three cells from the published 173-cell seed at its fixed pose. The tests certify the standard highway in each case.
 - [Direct suffixes](DIRECT.md) concern the turn sequence of Gundersen’s reference ant. If an ant must follow that sequence from a prescribed phase with **no preliminary steps**, the least initial cost over phases in lap $k$ is exactly $731+32k$. The first lap attains 731 at offsets 89 and 108.
+- [A sharp tradeoff](SHARP.md) gives $2N+T\geq1462$ and at least 731 black cells at the join for **any** startup time $T$ followed by an exact reference suffix. Lean proves both inequalities and two examples attaining equality.
 - The search below allows a **bounded startup** before following an exact suffix. The phase, position and heading at the join may vary. A long startup can make the initial population much smaller. This explains why the bounds coexist with the 173-cell example.
 
 ## An exact search for startup budgets up to 96

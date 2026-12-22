@@ -12,6 +12,9 @@ name = "Corner"
 [[lean_lib]]
 name = "SmallSeed"
 
+[[lean_lib]]
+name = "Suffix"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

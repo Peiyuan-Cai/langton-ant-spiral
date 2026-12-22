@@ -1,17 +1,17 @@
 import Lean
 
 /-!
-Replay the compiled declarations of Challenge, Corner and SmallSeed against a
-fresh environment containing only their library dependencies. Run after lake build.
+Replay a seed and all its local dependencies against a fresh environment
+containing only external library dependencies. Run after building that seed.
 -/
 open Lean
 
 private def localModule (n : Name) : Bool :=
-  [`Challenge, `Corner, `SmallSeed].any (fun p => p.isPrefixOf n)
+  [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix].any (fun p => p.isPrefixOf n)
 
-private def verifyAll : IO Unit := do
+private def verifyAll (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
-  let original ← importModules #[{ module := `SmallSeed }] {} (trustLevel := 0)
+  let original ← importModules #[{ module := target }] {} (trustLevel := 0)
   let mut checked ← importModules #[
     { module := `Mathlib.Data.Finset.Card },
     { module := `Mathlib.Data.Finset.Erase },
@@ -48,12 +48,21 @@ private def verifyAll : IO Unit := do
         throw (IO.userError s!"Missing after replay {n}")
     count := count + batch.size
     modules := modules + 1
-  for n in [`Ant.theorem1, `SmallSeed.verified, `SmallSeed.counterexample,
-            `SmallSeed.synchronized, `SmallSeed.nonperiodic, `SmallSeed.not_highway,
-            `SmallSeed.cardinality, `SmallSeed.initial_color, `SmallSeed.prefix_bound] do
+  let goals := if target == `Suffix then
+      [`at_join, `startup_bound, `immediate_lower_bound, `immediate_upper_bound,
+       `two_step_lower_bound, `two_step_upper_bound, `Growth.turn_bound, `Growth.black_growth, `growth_sharp]
+    else
+      [`verified, `counterexample, `synchronized, `nonperiodic, `not_highway,
+       `cardinality, `initial_color, `prefix_bound]
+  for n in `Ant.theorem1 :: goals.map (fun g => target ++ g) do
     let some (.thmInfo _) := checked.toKernelEnv.find? n
       | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Checked {n}"
   IO.println s!"PASS. Replayed {count} declarations from {modules} local modules. Skipped {omitted} partial or unsafe declarations."
 
-def main : IO Unit := verifyAll
+def main (args : List String) : IO Unit :=
+  match args with
+  | [] | ["SmallSeed"] => verifyAll `SmallSeed
+  | ["RecordSeed"] => verifyAll `RecordSeed
+  | ["Suffix"] => verifyAll `Suffix
+  | _ => throw (IO.userError "Expected SmallSeed, RecordSeed or Suffix")

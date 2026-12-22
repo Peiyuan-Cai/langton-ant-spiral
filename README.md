@@ -7,6 +7,7 @@ This is the research branch. The [stable 173-cell release](https://github.com/Pe
 - [Post-build Lean checks](VERIFICATION.md#checks-after-compilation) identify the exact text grid with the formal input and replay the proof terms in a fresh kernel environment.
 - [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
 - [Startup bounds](bounds/README.md) give the exact minimum of **731** for an immediate reference suffix and **724** when the ant may take up to 96 preliminary steps. They concern the specified infinite turn sequence.
+- [A sharp bound in Lean](bounds/SHARP.md) shows that an ant with $N$ initial black cells needs $2N+T\geq1462$ to start following any exact reference suffix at time $T$. The pairs $(731,0)$ and $(730,2)$ attain equality.
 - [Face circulations](search/FACE_HEIGHTS.md) relate changes in crossing counts, turns and black cells when a route is replaced.
 - [Community comparisons](sources/README.md) reproduce the reference and the smaller inputs that motivated the search.
 

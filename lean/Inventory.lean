@@ -3,9 +3,9 @@ import Lean
 may be skipped or depend on a skipped local declaration. -/
 open Lean
 
-def main : IO Unit := do
+private def inspectTarget (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
-  let env ← importModules #[{ module := `SmallSeed }] {} (trustLevel := 0)
+  let env ← importModules #[{ module := target }] {} (trustLevel := 0)
   let mut count := 0
   let mut total := 0
   let mut n := 0
@@ -16,7 +16,7 @@ def main : IO Unit := do
   let mut checked : Array ConstantInfo := #[]
   let mut skips : NameSet := {}
   for name in env.header.moduleNames, md in env.header.moduleData do
-    unless [`Challenge, `Corner, `SmallSeed].any (fun p => p.isPrefixOf name) do continue
+    unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix].any (fun p => p.isPrefixOf name) do continue
     count := count + 1
     for c in md.constants do
       total := total + 1
@@ -39,3 +39,10 @@ def main : IO Unit := do
   if ax != 0 then throw <| IO.userError "Found a local logical axiom"
   IO.println s!"Safe axioms: {ax}. Unsafe compiler placeholders: {compiler}. No skipped theorem and no dependencies on skipped declarations."
   IO.println s!"{count} modules. {total} declarations. {total-n} safe, {thms} of them theorems. {n} partial or unsafe."
+
+def main (args : List String) : IO Unit :=
+  match args with
+  | [] | ["SmallSeed"] => inspectTarget `SmallSeed
+  | ["RecordSeed"] => inspectTarget `RecordSeed
+  | ["Suffix"] => inspectTarget `Suffix
+  | _ => throw (IO.userError "Expected SmallSeed, RecordSeed or Suffix")
