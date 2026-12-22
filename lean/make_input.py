@@ -80,13 +80,14 @@ def chain(names):
     return term
 
 
-def segments(name, black, pos, heading, steps, cutoff=None):
+def segments(name, black, pos, heading, steps, cutoff=None, flat=False):
     """Break a long replay at verified checkpoints to reduce kernel peak memory."""
     initial = name == "ant"
     pending = set(black) if initial else set()
     start_args = ("candidate.start.beginPose candidate.before candidate.before"
                   if initial else "origin Buffer.referenceMask 0")
-    bounds = sorted(set(range(4096, steps, 4096)) | {steps} |
+    size = 2048 if flat else 4096
+    bounds = sorted(set(range(size, steps, size)) | {steps} |
                     ({cutoff} if cutoff is not None and cutoff > 0 else set()))
     decls = []
     checks = []
@@ -94,6 +95,10 @@ def segments(name, black, pos, heading, steps, cutoff=None):
     partial = None
     time = 0
     for j, t in enumerate(bounds):
+        proof = "by decide +kernel"
+        if flat:
+            proof = (f"by\n  apply Fast.sound (p:={bit_index(pos)}) (d:={heading})\n"
+                     "  decide +kernel")
         black, pos, heading, sites = drive(black, pos, heading, t - time)
         pending -= sites
         segment = f"{name}{j}"
@@ -107,7 +112,7 @@ def segments(name, black, pos, heading, steps, cutoff=None):
             decls.append(f"def {board} : Nat := {mask(black)}")
             decls.append(f"def {unseen} : Nat := {mask(pending)}")
         checks.append((t-time, f"theorem {segment} : drive {t-time} {start_args} =\n"
-                     f"    some ({mid}, {board}, {unseen}) := by decide +kernel\n"))
+                     f"    some ({mid}, {board}, {unseen}) := {proof}\n"))
         if cutoff == t:
             check(not pending, "Unseen initial black site at coverage checkpoint")
             partial = chain(names)
@@ -131,7 +136,7 @@ def coverage_time(black, start, direction, steps):
     return None
 
 
-def render(cells, start, heading, delay, k):
+def render(cells, start, heading, delay, k, *, flat=False):
     n = len(cells)
     src = sorted(cells)
     check(len(set(cells)) == n, "Repeated black cells")
@@ -161,8 +166,8 @@ def render(cells, start, heading, delay, k):
           f"guard={len(guard)} hits=0")
     print(f"initial state sha256:{digest}")
     cutoff = coverage_time(src, start, heading, delay)
-    ants, moves, replay, partial = segments("ant", src, start, heading, delay, cutoff)
-    refs, ref_moves, ref_replay, _ = segments("ref", reference_board, ORIGIN, 0, clock)
+    ants, moves, replay, partial = segments("ant", src, start, heading, delay, cutoff, flat)
+    refs, ref_moves, ref_replay, _ = segments("ref", reference_board, ORIGIN, 0, clock, flat=flat)
     if partial is None:
         lower = ""
     else:
@@ -225,6 +230,8 @@ set_option maxHeartbeats 500000000
         name = min(sections, key=loads.get)
         jobs[name] += statement + "\n"
         loads[name] += length
+    if flat:
+        witness = witness.replace("import SmallSeed.Prefix", "import SmallSeed.Fast")
     outputs = {OUTPUT: witness}
     imports = ""
     for name in sections:

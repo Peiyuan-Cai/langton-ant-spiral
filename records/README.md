@@ -1,29 +1,29 @@
-# A 170-cell seed for the square spiral
+# A 167-cell seed for the square spiral
 
-[Coordinates](170/seed.json) · [Text grid](170/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
+[Coordinates](167/seed.json) · [Text grid](167/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
 
 The ant starts at $(25, 7)$ facing north on a white cell.
 It turns right on white or left on black, flips the cell, then moves one
 unit. All unlisted sites are white. The grid is 67 rows by 59 columns.
 Row $i$ and column $j$, counted from zero, give $(j-28,36-i)$.
 
-After **25,986** moves the ant and Gundersen's reference at step
+After **26,298** moves the ant and Gundersen's reference at step
 **7,848** both face north at $(-14, 46)$. This is the beginning of
-reference lap 3. Their boards differ at 1,333 cells. Applying the partner
-map 3 times gives 1,061 sites. The closure under further applications
-contains 1,705 sites and misses all 1,277 first-lap sites. Thus none of
+reference lap 3. Their boards differ at 1,364 cells. Applying the partner
+map 3 times gives 1,095 sites. The closure under further applications
+contains 1,683 sites and misses all 1,277 first-lap sites. Thus none of
 the differences can be read in any future lap. The [comparison argument](../README.md#why-the-spiral-continues-forever)
 works with the appropriate power of the partner map for each lap.
 
 For these two trajectories the common turn sequence actually begins at
-steps 23,281 and 5,143. The preceding turns differ. Two different lags
+steps 23,593 and 5,143. The preceding turns differ. Two different lags
 would make the reference eventually periodic. This refinement uses a
 finite trace comparison in addition to the theorem at the lap boundary.
 
-All initial black cells are read in the first 19,566 steps.
+All initial black cells are read in the first 20,190 steps.
 `RecordSeed.prefix_bound` proves that any board producing that exact prefix
-requires at least 170 initial black cells. A different prefix could use fewer.
-The unconditional result here is an **upper bound of 170**. The global
+requires at least 167 initial black cells. A different prefix could use fewer.
+The unconditional result here is an **upper bound of 167**. The global
 minimum is unknown.
 
 ## Reproduce the checks
@@ -31,7 +31,7 @@ minimum is unknown.
 Run from the repository root. The Python checks use the standard library.
 
 ```sh
-python3 verify.py records/170/seed.json
+python3 verify.py records/167/seed.json
 python3 records/check.py --windows
 python3 records/prove.py --check
 python3 -m unittest discover -s tests -v
@@ -43,7 +43,7 @@ check the earliest matching turns, the coordinate list, text grid, replay
 checkpoints and projected guard. Negative cases include deleting the last
 initial mark read and changing the comparison time.
 
-The 170-cell target was built with Lean 4.19.0. We checked its root source
+The 167-cell target was built with Lean 4.19.0. We checked its root source
 again after compilation at trust level zero, proved the text grid statement
 and checked the declaration inventory. No theorem was skipped and no
 local logical axiom was found.
@@ -67,11 +67,17 @@ reads the text and proves the count, starting colour, nonperiodicity and
 exclusion of the highway for that board. The [trust assumptions](../VERIFICATION.md#checks-after-compilation)
 are the same as for the release.
 
+[Fast.lean](../lean/SmallSeed/Fast.lean) implements a flat index for the
+prefix computation. `Fast.sound` reduces each successful run to the
+original evaluator. An attempt to step from a buffer edge fails. The ant
+in the theorem has no boundary. The projection proof handles the entire
+infinite future.
+
 ## How the search progressed
 
 Each row links to the initial board and all changes from the named parent.
 `T` counts moves until the comparison. The final column counts the moves
-needed to read every initial black cell. All 30 changes have been checked
+needed to read every initial black cell. All 74 changes have been checked
 by reconstructing the board and certifying its join independently.
 
 | Cells | Parent | Edits | T | Lap | Differences | Closure | All read by |
@@ -79,6 +85,9 @@ by reconstructing the board and certifying its join independently.
 | [172](172/seed.json) | 173 | [4](172/history.jsonl) | 26,366 | 3 | 1,349 | 1,698 | 19,946 |
 | [171](171/seed.json) | 172 | [15](171/history.jsonl) | 25,746 | 3 | 1,332 | 1,703 | 19,326 |
 | [170](170/seed.json) | 171 | [11](170/history.jsonl) | 25,986 | 3 | 1,333 | 1,705 | 19,566 |
+| [169](169/seed.json) | 170 | [12](169/history.jsonl) | 26,254 | 3 | 1,382 | 1,704 | 20,062 |
+| [168](168/seed.json) | 169 | [20](168/history.jsonl) | 26,002 | 3 | 1,363 | 1,687 | 19,894 |
+| [167](167/seed.json) | 168 | [12](167/history.jsonl) | 26,298 | 3 | 1,364 | 1,683 | 20,190 |
 
 ![Changes in population and duration on the path to the latest seed](../figures/research-edits.svg)
 
