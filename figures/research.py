@@ -1,8 +1,10 @@
 """Draw the smallest entry in records/index.json in the same frame as the release."""
+
 from pathlib import Path
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from records.check import history
 from render import BLUE, Canvas, HAIR, INK, RED, SOFT, TEAL
 from verify import ROOT, check, lap_start, load_seed, read_json, require, run
 
@@ -14,31 +16,47 @@ def overview(seed, steps, k, end):
     reference, _, _ = load_seed(ROOT / "seed.json")
     later_t = steps + lap_start(k + 20) - lap_start(k)
     later = run(seed, later_t)[0]
-    c = Canvas(1560, 650, f"A {n}-cell spiral seed",
-               "Comparison against the 173-cell release, then two snapshots of the new trajectory.")
+    c = Canvas(
+        1560,
+        650,
+        f"A {n}-cell spiral seed",
+        "Comparison against the 173-cell release, then two snapshots of the new trajectory.",
+    )
     c.text(24, 42, "Changes from 173 cells", 27, INK, 700)
     c.text(24, 78, f"{n} initial marks after the edits", 21, SOFT)
-    layers = [(INK, reference.black & seed.black), (RED, reference.black - seed.black),
-              (TEAL, seed.black - reference.black)]
+    layers = [
+        (INK, reference.black & seed.black),
+        (RED, reference.black - seed.black),
+        (TEAL, seed.black - reference.black),
+    ]
     c.field(24, 102, 472, 74, layers)
-    for x, (color, points), verb in zip((24, 174, 361), layers, ("kept", "removed", "added")):
+    for x, (color, points), verb in zip(
+        (24, 174, 361), layers, ("kept", "removed", "added")
+    ):
         c.rect(x, 606, 16, 16, color)
         c.text(x + 25, 620, f"{len(points)} {verb}", 19, INK)
     for x, label, t, board, width in (
-            (544, f"Comparison at lap {k}", steps, end, 108),
-            (1064, "Twenty laps later", later_t, later, 188)):
+        (544, f"Comparison at lap {k}", steps, end, 108),
+        (1064, "Twenty laps later", later_t, later, 188),
+    ):
         require(board.heading == 0, "Expected a north-facing checkpoint")
         c.text(x, 42, label, 27, INK, 700)
         c.text(x, 78, f"Step {t:,}  ·  {len(board.black):,} black cells", 21, SOFT)
         c.field(x, 102, 472, width, [(INK, board.black)], board.pos)
-        c.text(x + 236, 620, f"{width} × {width} cells in view", 20, SOFT, anchor="middle")
+        c.text(
+            x + 236, 620, f"{width} × {width} cells in view", 20, SOFT, anchor="middle"
+        )
     c.save("research.svg")
 
 
 def grid(seed):
     n = len(seed.black)
-    c = Canvas(980, 1020, f"The initial {n}-cell board",
-               "The arrow marks the head. East is right and north is up.")
+    c = Canvas(
+        980,
+        1020,
+        f"The initial {n}-cell board",
+        "The arrow marks the head. East is right and north is up.",
+    )
     require(seed.heading == 0, "Expected a north-facing seed")
     c.text(86, 45, f"{n} black cells", 31, INK, 700)
     c.text(86, 83, "East is positive x. North is positive y.", 21, SOFT)
@@ -54,7 +72,7 @@ def path_data(index):
     chains = {len(board.black): [(len(board.black), 26154)]}
     for row in index:
         n = row["count"]
-        rows = (RECORDS / str(n) / "history.jsonl").read_text().splitlines()
+        rows = history(row)
         chain = [(e["count"], e["steps"]) for e in map(read_json, rows)]
         chains[n] = chains[row["parent"]] + chain
     return chains[min(chains)]
@@ -63,17 +81,31 @@ def path_data(index):
 def timeline(data):
     m = len(data) - 1
     rises = sum(b[0] > a[0] for a, b in zip(data, data[1:]))
-    c = Canvas(1260, 530, "How the search moved between certified boards",
-               "Each point represents one verified initial board. A lower count can take more steps.")
-    c.text(32, 42, f"{data[0][0]} to {data[-1][0]} black cells in {m} edits", 29, INK, 700)
-    c.text(32, 79, f"The count increased on {rises} edits. The lower panel tracks the time to the comparison pose.", 20, SOFT)
+    c = Canvas(
+        1260,
+        530,
+        "How the search moved between certified boards",
+        "Each point represents one verified initial board. A lower count can take more steps.",
+    )
+    c.text(
+        32, 42, f"{data[0][0]} to {data[-1][0]} black cells in {m} edits", 29, INK, 700
+    )
+    c.text(
+        32,
+        79,
+        f"The count increased on {rises} edits. The lower panel tracks the time to the comparison pose.",
+        20,
+        SOFT,
+    )
     left, right = 139, 1188
 
     def xp(i):
         return left + i * (right - left) / m
 
-    for col, title, y, h, color in ((0, "Initial black cells", 135, 128, TEAL),
-                                    (1, "Steps to comparison", 331, 106, BLUE)):
+    for col, title, y, h, color in (
+        (0, "Initial black cells", 135, 128, TEAL),
+        (1, "Steps to comparison", 331, 106, BLUE),
+    ):
         nums = [pt[col] for pt in data]
         mini, maxi = min(nums), max(nums)
 
@@ -85,7 +117,9 @@ def timeline(data):
             c.rule(left, yp(tick), right, yp(tick), HAIR)
             c.text(left - 16, yp(tick) + 6, f"{tick:,}", 17, SOFT, anchor="end")
         path = "M" + "L".join(f"{xp(i):.2f} {yp(v):.2f}" for i, v in enumerate(nums))
-        c.add(f'<path d="{path}" fill="none" stroke="{color}" stroke-width="3.2" stroke-linejoin="round"/>')
+        c.add(
+            f'<path d="{path}" fill="none" stroke="{color}" stroke-width="3.2" stroke-linejoin="round"/>'
+        )
         for i in (0, m):
             c.add(f'<circle cx="{xp(i)}" cy="{yp(nums[i])}" r="5.5" fill="{color}"/>')
     for j in sorted({round(m * i / 6) for i in range(7)}):

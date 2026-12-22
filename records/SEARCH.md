@@ -213,3 +213,83 @@ The search reaches 152 at iteration 1,123. The [last three edits](152/history.js
 add two marks at $(15,25),(16,25)$, replace four marks by two, then
 remove the temporary pair. They take the population through 156 and
 154 to 152. No intermediate board of size 153 is required.
+
+
+## From 152 to 146 through a rectangle
+
+Follow the first 78 steps of the [wide-board history](../rectangles/wide/history.jsonl)
+to reach 146 marks on the wider spiral. Apply the two changes in the
+[146-cell square history](146/history.jsonl). The first spends three more
+marks in the southwest. The second cuts a strip out of each of the
+northern and southern portions of the configuration. The ant starts
+two columns farther west. The two changes in duration are $-508$ and
+$-360$, so the 149-mark, 21,274-step board becomes a 146-mark,
+20,406-step board. The comparison now takes place at the beginning of
+the **first** square lap. Each contracted strip can bend at the rows
+specified in the file. [The replay](check.py) uses the rectangular guard
+up to the second contraction and the square guard thereafter.
+
+```sh
+python3 records/check.py --windows --export "$w" --save-edits
+python3 rectangles/trace.py --export "$w" --save-edits
+cmp "$w/edit-152-78.in" "$w/wide-78.in"
+cmp "$w/edit-152-80.in" "$w/146.in"
+```
+
+## Two routes to 144
+
+Deleting the mark $(-21,-5)$ yields the 145-cell square. Continuing the
+same search supplies the 20,914-step donor. The other 144-cell donor
+takes 21,102 steps and uses the [six edits](144/history.jsonl) from 145
+marks. The first edit projects a set of changes from the wider spiral,
+then removes the newly unread mark $(2,15)$. The remaining five edits
+are local. The checker in [replay144.py](../rectangles/replay144.py)
+includes the projected change and the unread mark before it is dropped.
+
+```sh
+"$w/archive" "$w/741.in" "$w/146.in" 0 "$w/v" 8299 507189 6 39200
+cmp "$w/v145.in" "$w/145.in"
+python3 rectangles/replay144.py "$w/741.in" "$w/145.in" "$w/second.in"
+cmp "$w/second.in" "$w/144.in"
+```
+
+## From 144 to 143 by exchanging histories
+
+The two 144-cell boards have identical ordered lists of 129 directed
+crossings between rows 10 and 11. Keep the lower 98 marks of the
+20,914-step board and the upper 45 of the 21,102-step board. This
+[splice](../search/mosaic/README.md) preserves the full history on each
+side and takes $13,036+8,394=21,430$ steps. The [28 recorded
+edits](143/history.jsonl) also give a path to this same result by
+transferring the changes in the 20,914-step donor to the lower half of
+the other one. An [exhaustive check](../search/mosaic/HISTORIES.md) of
+all compatible cell histories shows that these donors cannot reach 142
+by this operation.
+
+![Two compatible walks exchange their lower and upper halves](../figures/crossing.svg)
+
+```sh
+python3 search/mosaic/fusion.py "$w" "$w"
+cmp "$w/alternate144.in" "$w/v144.in"
+python3 search/mosaic/histories.py "$w" "$w"
+cmp "$w/joined143.in" "$w/143.in"
+cmp "$w/history-143-21430.in" "$w/143.in"
+```
+
+## From 143 to 142 by changing the trajectory
+
+The [profile search](../search/profiles/README.md) retains inexpensive
+variants with different visit histories around the original marks. It
+moves $(-5,-11)$ two units north, spends one additional mark, relocates
+three more marks and finally replaces four marks with two. This takes the
+cost through 143, 144, 144 and 142. The following replay checks all four
+intermediate results without the random search.
+
+```sh
+python3 search/profiles/replay142.py "$w/741.in" "$w/143.in" "$w/rebuilt.in"
+cmp "$w/rebuilt.in" "$w/142.in"
+```
+
+One can also [move the comparison forward](../search/late/README.md)
+by $r$ complete laps. That removes exactly $16r^2+488r$ color constraints
+at the later boundary and allows additional trajectories.

@@ -1,29 +1,26 @@
-# A 152-cell seed for the square spiral
+# A 142-cell seed for the square spiral
 
-[Coordinates](152/seed.json) · [Text grid](152/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
+[Coordinates](142/seed.json) · [Text grid](142/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
 
-The ant starts at $(21, 3)$ facing north on a white cell.
+The ant starts at $(19, 1)$ facing north on a white cell.
 It turns right on white or left on black, flips the cell, then moves one
-unit. All unlisted sites are white. The grid is 59 rows by 51 columns.
-Row $i$ and column $j$, counted from zero, give $(j-24,32-i)$.
+unit. All unlisted sites are white. The grid is 55 rows by 47 columns.
+Row $i$ and column $j$, counted from zero, give $(j-22,30-i)$.
 
-After **23,286** moves the ant and Gundersen's reference at step
-**2,488** both face north at $(-10, 42)$. This is the beginning of
-reference lap 1. Their boards differ at 1,297 cells. Applying the partner
-map once gives 1,217 sites. The closure under further applications
-contains 1,891 sites and misses all 1,277 first-lap sites. Thus none of
+After **20,978** moves the ant and Gundersen's reference at step
+**0** both face north at $(-8, 40)$. This is the beginning of
+reference lap 0. Their boards differ at 1,289 cells. At lap zero the projection leaves the 1,289 sites unchanged.
+The closure under further applications
+contains 2,105 sites and misses all 1,277 first-lap sites. Thus none of
 the differences can be read in any future lap. The [comparison argument](../README.md#why-the-spiral-continues-forever)
 works with the appropriate power of the partner map for each lap.
 
-For these two trajectories the common turn sequence actually begins at
-steps 21,511 and 713. The preceding turns differ. Two different lags
-would make the reference eventually periodic. This refinement uses a
-finite trace comparison in addition to the theorem at the lap boundary.
+The common turn sequence starts at steps 20,978 and 0. There is no earlier reference turn. Two different lags would make the reference eventually periodic.
 
-All initial black cells are read in the first 17,158 steps.
+All initial black cells are read in the first 15,726 steps.
 `RecordSeed.prefix_bound` proves that any board producing that exact prefix
-requires at least 152 initial black cells. A different prefix could use fewer.
-The unconditional result here is an **upper bound of 152**. The global
+requires at least 142 initial black cells. A different prefix could use fewer.
+The unconditional result here is an **upper bound of 142**. The global
 minimum is unknown.
 
 ## Reproduce the checks
@@ -31,7 +28,7 @@ minimum is unknown.
 Run from the repository root. The Python checks use the standard library.
 
 ```sh
-python3 verify.py records/152/seed.json
+python3 verify.py records/142/seed.json
 python3 records/check.py --windows
 python3 records/prove.py --check
 python3 -m unittest discover -s tests -v
@@ -43,7 +40,7 @@ check the earliest matching turns, the coordinate list, text grid, replay
 checkpoints and projected guard. Negative cases include deleting the last
 initial mark read and changing the comparison time.
 
-The 152-cell target was built with Lean 4.19.0. We checked its root source
+The 142-cell target was built with Lean 4.19.0. We checked its root source
 again after compilation at trust level zero, proved the text grid statement
 and checked the declaration inventory. No theorem was skipped and no
 local logical axiom was found.
@@ -77,7 +74,7 @@ infinite future.
 
 Each row links to the initial board and all changes from the named parent.
 `T` counts moves until the comparison. The final column counts the moves
-needed to read every initial black cell. All 205 changes have been checked
+needed to read every initial black cell. All 324 changes have been checked
 by reconstructing the board and certifying its join independently.
 
 | Cells | Parent | Edits | T | Lap | Differences | Closure | All read by |
@@ -102,6 +99,13 @@ by reconstructing the board and certifying its join independently.
 | [155](155/seed.json) | 156 | [1](155/history.jsonl) | 23,426 | 1 | 1,316 | 1,911 | 17,298 |
 | [154](154/seed.json) | 155 | [15](154/history.jsonl) | 23,394 | 1 | 1,311 | 1,903 | 17,266 |
 | [152](152/seed.json) | 154 | [3](152/history.jsonl) | 23,286 | 1 | 1,297 | 1,891 | 17,158 |
+| [146](146/seed.json) | 152 | [78](../rectangles/wide/history.jsonl) + [2](146/history.jsonl) | 20,406 | 0 | 1,289 | 2,082 | 15,162 |
+| [145](145/seed.json) | 146 | [1](145/history.jsonl) | 20,586 | 0 | 1,284 | 2,079 | 15,342 |
+| [144](144/seed.json) | 145 | [6](144/history.jsonl) | 21,102 | 0 | 1,315 | 2,098 | 15,850 |
+| [143](143/seed.json) | 144 | [28](143/history.jsonl) | 21,430 | 0 | 1,318 | 2,092 | 16,178 |
+| [142](142/seed.json) | 143 | [4](142/history.jsonl) | 20,978 | 0 | 1,289 | 2,105 | 15,726 |
+
+The [146-cell history](146/history.jsonl) starts after the first 78 edits of the [wide search](../rectangles/wide/history.jsonl). The verifier reads the shared part from that file. The [splice](../search/mosaic/README.md) and [local profiles](../search/profiles/README.md) explain the final two improvements.
 
 ![Changes in population and duration on the path to the latest seed](../figures/research-edits.svg)
 
