@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.lake/
+*.olean
+*.ilean
+.DS_Store
+*.aux
+*.out
+*.log
+*.synctex.gz
+/search/search
+/search/*.in
+/search/*.hist

@@ -1,0 +1,197 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=23mm,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo}
+\usepackage[scaled=.90]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,booktabs,graphicx,microtype,fancyhdr,xcolor}
+\usepackage[breaklinks=true]{hyperref}
+\definecolor{ink}{HTML}{112437}
+\definecolor{ocean}{HTML}{144D75}
+\definecolor{teal}{HTML}{00776B}
+\definecolor{dim}{HTML}{52687A}
+\hypersetup{colorlinks=true,urlcolor=ocean,linkcolor=ocean,
+  pdftitle={A 173-cell seed for the expanding spiral of Langton's ant},
+  pdfauthor={Peiyuan-Cai},pdfsubject={A nonperiodic turn sequence and a finite synchronization certificate}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{dim}LANGTON'S ANT\quad / \quad COMPUTATIONAL NOTE}
+\fancyhead[R]{\small\sffamily\color{dim}22 DECEMBER 2026}
+\fancyfoot[L]{\small\sffamily\href{https://github.com/Peiyuan-Cai/langton-ant-spiral}{github.com/Peiyuan-Cai/langton-ant-spiral}}
+\fancyfoot[R]{\small\sffamily\color{dim}\thepage\enspace / \enspace 4}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{ink}#1}\par\nobreak}
+\newcommand{\pagehead}[1]{{\LARGE\sffamily\bfseries\color{ink}#1}\par\vspace{3pt}}
+\newcommand{\fig}[1]{\par\noindent\includegraphics[width=\linewidth]{#1.pdf}\par}
+\newcommand{\tagline}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\repo}[2]{\href{https://github.com/Peiyuan-Cai/langton-ant-spiral/blob/main/#1}{\texttt{#2}}}
+\newcommand{\gund}{\href{https://hexagonmath.org/pdf/2612.04270v1}{Gundersen [1]}}
+\begin{document}
+\color{ink}
+{\fontsize{26}{30}\selectfont\sffamily\bfseries
+ A 173-cell seed for the expanding spiral\\of Langton's ant\par}
+\vspace{3pt}
+{\sffamily\color{dim}Peiyuan-Cai\qquad \href{https://github.com/Peiyuan-Cai/langton-ant-spiral}{Data, verification code and Lean 4 proof}}\par
+\vspace{3pt}
+
+\tagline{Result.} One ant on the square lattice, with just 173 initially black cells
+and all other cells white, has a turn sequence that is not eventually periodic.
+In particular, it never settles into the standard 104-step highway.
+The minimum number of black cells sufficient to avoid this highway is at most 173.
+Its exact value remains open.
+
+\fig{growth}
+{\small\color{dim}Figure 1. Actual boards at three times. The arrows indicate the ant.
+The fields of view grow from 74 to 188 cells on a side. The last two panels are exactly
+twenty expanding laps apart.}\par
+
+\head{The construction}
+The ant starts on a white cell at $(25,7)$ facing north. At each update it turns
+right on white or left on black, flips its current cell and advances one unit.
+East increases $x$ and north increases $y$. Time $t$ means exactly $t$ updates have
+been completed, before the next read. Page 4 lists all the black cells.
+
+\gund{} gave a 741-cell board producing an expanding square spiral. Its turn sequence
+has no eventual period. We construct a different initial board that takes
+26,154 steps to reach the position and heading of the reference at step 7,848.
+The two boards still differ on 1,352 cells. A finite calculation shows that the
+reference ant will never read any of those cells. Hence the two ants make the same
+turns forever after this comparison.
+
+\head{What was reduced}
+We started from \href{https://github.com/SyntaxDavi/langtons-ant-spirals}{Muller's
+233-cell board [3]}. We kept 103 of its black cells, removed 130 and added 70.
+The resulting seed also uses 58 fewer black cells than the published 231-cell
+example of \href{https://github.com/hggy6frdch-hue/langton-ant-231}{Ellwood [5]}.
+These are comparisons with specific inputs. We make no priority or global
+minimality claim.
+
+\head{What Lean checks}
+The Lean 4 proof starts with the explicit list of 173 cells. It checks their
+number, replays both finite paths and proves agreement at every later time
+using the formalized spiral theorem. It also gives a lower bound for the
+specific initial sequence of turns on page 3.
+
+\newpage
+\pagehead{A finite proof of an infinite tail}
+
+\head{A later lap as the point of comparison}
+Write $F_j$ for the set of positions read during lap $j$ of Gundersen's ant,
+with laps numbered from zero. By Theorem 1 of [1] the start time of this lap is
+$t_j=64j^2+2424j$. Its length is $2488+128j$. For a cell $z=(x,y)$ put
+\[
+  f(z)=(s(x),s(y)),\qquad
+  s(a)=\begin{cases}a+2 & a<0,\\a-2 & a\ge 0.\end{cases}
+\]
+Lemma 2 of [1] says the list of turns at $z$ in lap $j+1$ equals that at
+$f(z)$ in lap $j$. In particular $z\in F_j$ implies $f^j(z)\in F_0$.
+
+After $26{,}154$ and $t_3=7{,}848$ updates respectively, the two ants are at
+$(-14,46)$ facing north. The candidate has 2,433 black cells, the reference
+has 1,137, and 1,109 are black in both. Let $\Delta$ be the symmetric difference.
+Following the finite closure method of Morihara [2], now starting at lap 3, form
+\[
+  G=\bigcup_{r\ge 0} f^{3+r}(\Delta).
+\]
+The closure is finite since each scalar coordinate eventually alternates
+between two values in $\{-2,-1,0,1\}$. Iteration until the first repeated
+cell gives $|f^3(\Delta)|=1{,}057$, $|G|=1{,}701$, $|F_0|=1{,}277$ and
+$G\cap F_0=\varnothing$. The exponent matters. Already $f^2(\Delta)$
+meets $F_0$ at $(-13,31)$, accounting for a read in a lap that has ended.
+
+\begin{center}
+\includegraphics[width=.75\linewidth]{certificate.pdf}
+\end{center}
+\tagline{Proof.} If $z\in\Delta$ were read in lap $3+r$, then
+$f^{3+r}(z)\in G\cap F_0$, which is impossible. The ants therefore read the
+same colour at the comparison time. They take the same turn and flip the
+same cell, preserving $\Delta$ and equal poses. Induction proves agreement
+at every later offset. An eventual period of the candidate would be an
+eventual period of the reference, contradicting Theorem 1 of [1].\hfill$\square$
+
+\newpage
+\pagehead{How the seed was reduced}
+
+\head{Changing the route inside a window}
+The proof tests the endpoint of a long transient. This leaves considerable
+freedom in how the ant gets there. As in Kawaguchi's reductions [4], the
+entry and exit poses give useful local constraints. We took the board in [3] and mapped
+its row $i$ and column $j$ to $(j-29,36-i)$ and verified the same lap-3
+certificate after 26,458 steps. We recorded the ordered entries and exits
+of a small region, including the headings. On the first visit to an editable
+cell we tried both initial colours. Every later visit was forced by parity.
+An alternative passage could have a different length, provided it retained
+the exterior turns and met the colour constraints for all future reads.
+
+\head{Which outside passages can be skipped?}
+We next split the exterior route into segments. We ordered successive
+segments that read a common cell, preserving all read and write dependencies
+at that cell. We retained the final segment, each segment that reads a cell
+needed after the join, and all their predecessors. As soon as the last
+retained read of an unprotected cell has occurred, the ant can use that cell
+freely. The search can now replace entire excursions and sometimes execute
+independent segments in a different order. We checked each saved result
+by forward simulation and the closure test on page 2.
+
+\fig{edits}
+{\small\color{dim}Figure 2. The search retained alternatives of equal and occasionally
+higher cost. The recorded route has 128 decreases, 78 ties and 84 increases.
+The public log contains all 290 edits, with each new synchronization time.}\par
+
+\head{A sharp bound for one prescribed prefix}
+A fixed initial pose and a turn word determine every position. The first
+read at a position determines its initial colour. By the end of update
+19,734 all 173 initial black cells have been read. Thus any seed reproducing
+this particular prefix needs at least 173 black cells. The last first read
+is at $(30,-1)$. Removing just that cell preserves the first 19,733 turns
+and changes the next turn. A smaller counterexample must depart from this
+prefix, but it may still reach the same spiral.
+
+\newpage
+\pagehead{The complete initial board}
+
+For each listed $x$, make the cells $(x,y)$ black for exactly the values
+of $y$ in that row. All other cells are white. Place the ant at $(25,7)$
+facing north. To start at the origin, subtract $(25,7)$ from every cell
+and from the ant's position.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rlrl@{}}
+\toprule
+\tagline{$x$}&\tagline{Black $y$ values}&\tagline{$x$}&\tagline{Black $y$ values}\\
+\midrule
+% GENERATED TABLE
+\bottomrule
+\end{tabular*}\par
+\endgroup
+
+\head{Verification}
+The companion repository supplies \repo{seed.json}{seed.json}, a text grid,
+a Python verifier and a Lean proof.
+Use \texttt{python3 verify.py} at the root and \texttt{lake build} in \texttt{lean/}.\par
+The theorem \texttt{SmallSeed.counterexample} gives the cardinality and
+excludes all positive eventual periods, including the fixed 104-step highway.
+The earliest matching turn suffix starts at candidate time 23,449 and
+reference time 5,143. The formal proof uses the later lap boundary.
+
+\head{References and credit}
+{\small
+{}[1] B. Gundersen. \href{https://hexagonmath.org/pdf/2612.04270v1}{\emph{Langton's ant need not build a highway}}. Hexagon 2612.04270v1.\\
+{}[2] R. Morihara. \href{https://hexagonmath.org/2612.04807v1}{\emph{Two smaller seeds for the expanding spiral of Langton's ant}}.\\
+{}[3] D. A. Muller. \href{https://github.com/SyntaxDavi/langtons-ant-spirals}{\emph{Langton's ant spirals}}.
+The board here adapts his \href{https://github.com/SyntaxDavi/langtons-ant-spirals/blob/9695aa2a780357680e928ee99c41905997bf317e/boards/square_233.txt}{233-cell input}
+(\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}).\\
+{}[4] Y. Kawaguchi / HIVE. \href{https://community.wolfram.com/t/langtons-ant-the-expanding-spiral-seed-is-down-to-236-black-squares/28919/2}{\emph{Local reductions to 232 black cells}}. Wolfram Community.\\
+{}[5] M. Ellwood. \href{https://github.com/hggy6frdch-hue/langton-ant-231}{\emph{A 231-Cell Seed for the Expanding Spiral of Langton's Ant}}.
+\par}
+{\small\color{dim}The project owner posed the minimization problem. OpenAI Codex agents
+carried out the search, wrote the code and formalization, and drafted this note.
+No external peer review is claimed.}
+\end{document}
