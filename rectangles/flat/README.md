@@ -93,7 +93,8 @@ After building we rechecked the theorem, the [text grid](../../lean/FlatGrid.lea
 and the declaration inventory. The inventory covers **1,223 safe declarations**,
 including 874 theorems, from 38 local modules. It reports no local logical
 axiom, skipped theorem or dependency on a skipped declaration. The final
-command is a further check of the proof terms in a fresh kernel environment.
+command also passed. It replayed all 1,223 safe declarations in a fresh
+kernel environment, including the eight target theorems.
 See the [verification notes](../../VERIFICATION.md#checks-after-compilation).
 
 The board adapts [Muller's example](../../SOURCES.md#muller) under

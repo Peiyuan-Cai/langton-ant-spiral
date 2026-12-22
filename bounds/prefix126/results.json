@@ -1,0 +1,48 @@
+{
+  "reference_sha256": "8053e8e55dda5f9c6781414412221ec6cb0046895592ff77f201f7e72bddaa28",
+  "seed_sha256": "8a44d1f8c9f527742f1c260a5fb5f0639be5a8dd84dce5b37723ec245950287b",
+  "target_population_at_most": 125,
+  "improvements": 0,
+  "runs": [
+    {
+      "depth": 120,
+      "minimum_at_positive_cut": 127,
+      "eligible_cuts": 762,
+      "last_eligible": 776,
+      "reverse_divergences": 95,
+      "nodes": 27874434,
+      "branches": 6840392,
+      "pruned": 6840488
+    },
+    {
+      "depth": 140,
+      "minimum_at_positive_cut": 127,
+      "eligible_cuts": 849,
+      "last_eligible": 858,
+      "reverse_divergences": 99,
+      "nodes": 1208134201,
+      "branches": 329411262,
+      "pruned": 329411362
+    },
+    {
+      "depth": 146,
+      "minimum_at_positive_cut": 127,
+      "eligible_cuts": 872,
+      "last_eligible": 877,
+      "reverse_divergences": 99,
+      "nodes": 3891630732,
+      "branches": 1062712467,
+      "pruned": 1062712567
+    },
+    {
+      "depth": 150,
+      "minimum_at_positive_cut": 127,
+      "eligible_cuts": 882,
+      "last_eligible": 895,
+      "reverse_divergences": 99,
+      "nodes": 8465387878,
+      "branches": 2304924543,
+      "pruned": 2304924643
+    }
+  ]
+}

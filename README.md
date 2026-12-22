@@ -29,6 +29,8 @@ stays on `main`. Its files at the repository root and its paper are preserved he
 ## Research results
 
 - [Two more vertical contractions](search/chronology/README.md) take the 133-cell square to 127 and then 126. A change at four cells preserves all 103 crossings of the dividing line. The [independent checker](rectangles/vertical.py) replays all 94 local edits, including intermediate increases.
+- [Eight edits of the flat seed](bounds/FLAT_FAMILY.md) produce 144 distinct 126-cell spirals. Two implications decide all 256 combinations. The other 112 boards enter the standard highway.
+- [Replacing the startup](bounds/prefix126/README.md) with at most 150 moves cannot reduce the 126-cell example, even with an arbitrary initial pose and a join to any later offset of its infinite turn sequence.
 - [All 333,501 pure deletions](bounds/delete126/README.md) of one, two or three marks from the 126-cell board lead to the standard highway at the original pose. A cheaper counterexample within three changed colors would have to remove two marks and add one.
 - [Single-segment replacements](bounds/segment126/README.md) cannot improve the 126-cell board with 46 or fewer new steps, even if the removed section is arbitrarily long. The two joins keep their positions and headings.
 - [Two vertical contractions](search/chronology/README.md) give a **133-cell square**. The [edit log](records/SEARCH.md) covers the 591 changes on this path and the four on the branch to [142](records/142/seed.json).
