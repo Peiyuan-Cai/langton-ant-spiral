@@ -8,7 +8,7 @@ open Lean
 
 private def localModule (n : Name) : Bool :=
   [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults].any (fun p => p.isPrefixOf n)
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `Isolation].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
@@ -57,7 +57,10 @@ private def verifyAll (target : Name) : IO Unit := do
        `cardinality, `initial_color, `prefix_bound]
   let rectGoals : List Name := [`verified, `cardinality, `initial_color, `joined,
     `laps, `nonperiodic, `not_highway, `counterexample]
-  let requested := if target == `RectResults then
+  let requested := if target == `Isolation then
+      [`Isolation.interval, `Isolation.growth, `Isolation.population,
+       `Isolation.sharp, `Isolation.bounds, `Isolation.checked]
+    else if target == `RectResults then
       [`RectResults.infinite_family, `RectResults.different_rectangles,
        `RectResults.no_reference_suffix, `RectResults.no_square_suffix, `RectResults.explicit,
        `RectXY.Family.family, `RectXY.Family.cardinality, `RectXY.distinct,
@@ -80,4 +83,5 @@ def main (args : List String) : IO Unit :=
   | ["TallSeed"] => verifyAll `TallSeed
   | ["WideSeed"] => verifyAll `WideSeed
   | ["RectResults"] => verifyAll `RectResults
+  | ["Isolation"] => verifyAll `Isolation
   | _ => throw (IO.userError "Expected a supported Lean library target")

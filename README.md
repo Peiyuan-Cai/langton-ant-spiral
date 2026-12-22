@@ -26,6 +26,7 @@ stays on `main`. Its files at the repository root and its paper are preserved he
 - [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
 - [Startup bounds](bounds/README.md) give the exact minimum of **731** for an immediate reference suffix and **724** when the ant may take up to 96 preliminary steps. They concern the specified infinite turn sequence.
 - [A sharp bound in Lean](bounds/SHARP.md) shows that an ant with $N$ initial black cells needs $2N+T\geq1462$ to start following any exact reference suffix at time $T$. The pairs $(731,0)$ and $(730,2)$ attain equality.
+- [Isolated black cells](bounds/isolation/README.md) give a Lean proof that the long-term population growth rate is at most $5/11$ for any finite initial board. A separate finite calculation gives the sharp bound $11N+4I+5T\ge8348$ for matching the original square spiral, where $I$ counts isolated initial marks.
 - [Face circulations](search/FACE_HEIGHTS.md) relate changes in crossing counts, turns and black cells when a route is replaced.
 - [Community comparisons](sources/README.md) reproduce the reference and the smaller inputs that motivated the search.
 
