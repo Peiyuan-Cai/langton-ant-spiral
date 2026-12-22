@@ -6,6 +6,8 @@ This is the research branch. The [stable 173-cell release](https://github.com/Pe
 
 - [Post-build Lean checks](VERIFICATION.md#checks-after-compilation) identify the exact text grid with the formal input and replay the proof terms in a fresh kernel environment.
 - [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
+- [Startup bounds](bounds/README.md) give the exact minimum of **731** for an immediate reference suffix and **724** when the ant may take up to 96 preliminary steps. They concern the specified infinite turn sequence.
+- [Face circulations](search/FACE_HEIGHTS.md) relate changes in crossing counts, turns and black cells when a route is replaced.
 - [Community comparisons](sources/README.md) reproduce the reference and the smaller inputs that motivated the search.
 
 ## A 173-cell seed for Langton’s ant

@@ -1,0 +1,89 @@
+# What the lower bounds cover
+
+There are three different constraints here. They address distinct questions about the published examples. None gives the minimum over all possible finite starting boards.
+
+- [Deletion tests](DELETIONS.md) exclude the 863,097 pure deletions of one, two or three cells from the published 173-cell seed at its fixed pose. The tests certify the standard highway in each case.
+- [Direct suffixes](DIRECT.md) concern the turn sequence of Gundersen’s reference ant. If an ant must follow that sequence from a prescribed phase with **no preliminary steps**, the least initial cost over phases in lap $k$ is exactly $731+32k$. The first lap attains 731 at offsets 89 and 108.
+- The search below allows a **bounded startup** before following an exact suffix. The phase, position and heading at the join may vary. A long startup can make the initial population much smaller. This explains why the bounds coexist with the 173-cell example.
+
+## An exact search for startup budgets up to 96
+
+Let $a$ be the reference turn sequence. For a budget $D$, minimize the initial black count over finite boards for which there are $0\le d\le D$ and $t\ge0$ such that the turn at every time $d+j$ equals $a(t+j)$. A rotation and translation put the new ant at the reference pose at time $t$. Both transformations preserve the rule and the black count.
+
+| Budget $D$ | Exact minimum | One attaining delay $d$ | One reference time $t$ |
+|---:|---:|---:|---:|
+| 0–1 | 731 | 0 | 108 |
+| 2–10 | 730 | 2 | 89 |
+| 11–37 | 729 | 11 | 96 |
+| 38–47 | 728 | 38 | 58 |
+| 48–67 | 727 | 48 | 68 |
+| 68–74 | 726 | 68 | 96 |
+| 75 | 725 | 75 | 96 |
+| 76–96 | 724 | 76 | 96 |
+
+These are computer-assisted results for one target sequence. The full table uses an exhaustive reverse search and the general bounds below. At budget 96 the program visits 68,682,305,084 nodes for lap 0 and 1,375 for lap 1. The witness checker independently establishes only the upper side of the table. The search enumeration is separate from the Lean proof of nonperiodicity.
+
+### Reproduce
+
+The [eight attaining boards](witnesses96.jsonl) can be verified in a few seconds with Python’s standard library from the repository root.
+
+```sh
+python3 bounds/witnesses.py < bounds/witnesses96.jsonl
+```
+
+To rerun the complete search, use a C++17 compiler and compare its output byte for byte.
+
+```sh
+work=$(mktemp -d)
+python3 bounds/check.py sources/gundersen741.txt
+g++ -O3 -std=c++17 -Wall -Wextra -Wpedantic bounds/bounded.cpp -o "$work/bounded"
+"$work/bounded" 96 > "$work/witnesses.jsonl"
+python3 bounds/witnesses.py < "$work/witnesses.jsonl"
+cmp "$work/witnesses.jsonl" bounds/witnesses96.jsonl
+sha256sum "$work/witnesses.jsonl"
+```
+
+Budget 38 is a fast test. Budget 96 takes several minutes on one CPU. The SHA-256 of the 96-step output is `ab3a5b737c602eb62af311a614891f1a73bb55e3e02cebe65a9d5b165c838254`. Each output line gives a complete board for a new minimum. No randomness is involved.
+
+## Why the search is finite
+
+### Population growth
+
+Write $R,L$ for the counts of right and left turns in any consecutive interval. Then
+
+$$
+R-3L\le 6,\qquad 2\bigl(|B_{t+d}|-|B_t|\bigr)\le d+6.
+$$
+
+Use `0` for right and `1` for left. Each of `00000`, `10001` and `0100001000010` would require the same colour on the first and last reads of the same site with no intermediate visit. Hence all three words are forbidden.
+
+Split the word into runs of right turns separated by individual left turns. Include the two possibly empty end runs. Every length $r_i$ is at most four. No interior length is three. Consider a maximal cluster of positive lengths. Two consecutive fours inside it would give the last forbidden word if both the preceding and following lengths were positive. Thus adjacent fours can occur only at the two ends of the cluster. Between any two successive nonadjacent fours is an interior length at most two. Each such gap cancels at least one positive contribution to $\sum(r_i-3)$. The cluster contributes at most three. Each separating zero contributes minus three, so the sum over all runs is at most three. Since there are $L+1$ runs, this gives $R-3L\le6$. Each right turn adds one black cell and each left turn removes one, proving the second inequality.
+
+In particular a seed with $n$ marks that joins the reference after $d$ moves satisfies $2n+d\ge1456$ because at least 731 marks are required at the join. This necessary condition alone is far from sufficient.
+
+### Restrict the reference laps
+
+[The direct-suffix calculation](DIRECT.md) gives a required population of at least $731+32k$ for every phase in lap $k$. A startup of length at most $D$ can add at most $\lfloor(D+6)/2\rfloor$ black cells. Discard a whole lap and every later lap once the resulting lower bound reaches the best zero-delay witness, 731. For $D=96$ only laps 0 and 1 need examination.
+
+### Reverse all compatible prefixes
+
+At a reference phase, prescribe precisely the colours at sites the reference will ever read from then on. Leave all other sites free. The least population at that moment is the number of prescribed black sites. The set of prescribed sites at the start of lap $k$ is the entire future footprint. By the visit-list identity it contains exactly the sites whose forward orbit under $f$, starting at their $k$-fold image, hits the lap-zero footprint. Iterate until the two-cycle is reached. Compute the conditions within a lap by scanning the reference path in reverse.
+
+Given a current position $p$ and heading $h$, the preceding site must be $p-e_h$. If its current colour is prescribed then the preceding colour is its complement, which also fixes the previous heading. If its colour is free, either preceding colour is possible. In both cases set that site to the preceding colour. All other entries stay unchanged. Induction proves that these partial boards describe all valid predecessors. When stopping, set every remaining free site white.
+
+If $t>0$ and the preceding site is already prescribed, the first reverse move is exactly the preceding reference move. This case is included at phase $t-1$ with a shorter delay. The enumeration keeps phase zero explicitly.
+
+### Pruning and range
+
+[The C++ program](bounded.cpp) uses the three forbidden words as a finite automaton. They are palindromes, so they also apply to reverse reads. For state $s$ at depth $d$ let $b_d$ be the smallest population already found with budget $d$. Define the threshold recursively, retaining only allowed transitions.
+
+$$
+H(d,s)=\max\left(\{b_d\}\cup
+\{H(d+1,\delta(s,c))+1-2c:c\text{ allowed},\ d<D\}\right).
+$$
+
+A backward white read lowers the prescribed population by at most one. A backward black read raises it by one. Therefore a node with cost at least $H(d,s)$ cannot improve any budget, even if all later choices allowed by the automaton were realizable. The program recomputes thresholds when it improves a witness.
+
+The code supports $D\le128$. Across the at most three relevant laps, the reference reads and all possible initial marks of the reference states lie within $[-56,56]^2$. Reverse motion alternates horizontal and vertical steps, so no coordinate can change by more than 64. This fits the array $[-128,127]^2$. Outside it the reference has no black marks at the selected phases and no searched predecessor can visit. Setting all unrepresented cells white is sufficient. There is no periodic boundary.
+
+For each witness, [witnesses.py](witnesses.py) checks its pose at the stated delay, the entire remainder of the current lap, and the closure for all subsequent laps in unrestricted integer coordinates.
