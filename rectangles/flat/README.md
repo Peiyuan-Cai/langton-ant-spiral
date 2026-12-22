@@ -1,6 +1,6 @@
 # A 126-cell start for an expanding spiral
 
-[Coordinates](seed.json) · [Text grid](board.txt) · [Initial board](../../figures/flat.svg) · [Lean theorem](../../lean/FlatSeed.lean)
+[Coordinates](seed.json) · [Text grid](board.txt) · [Initial board](../../figures/flat.svg) · [Lean theorem](../../lean/FlatSeed.lean) · [Verification transcript](verification.txt)
 
 Place a single ant at $(18,-3)$ facing east on white. Black cells turn
 the ant left, white cells turn it right, and each step flips the old cell
@@ -63,16 +63,32 @@ two to one is outside this deletion test.
 
 ## Independent checks
 
+The [verification transcript](verification.txt) records the input hashes,
+the projected differences, and Lean's output after compilation. The
+[grid theorem](../../lean/FlatGrid.lean) reads [board.txt](board.txt) and
+proves that its board has cardinality 126 and no eventual turn period.
+
 Run these commands from the repository root. The Python code uses
 the standard library.
 
 ```sh
+python3 rectangles/flat/replay.py
 python3 rectangles/check.py --laps 20
 python3 rectangles/vertical.py
 python3 rectangles/prove.py --check
 python3 bounds/rect_release.py --seed rectangles/flat/seed.json
 python3 -m unittest discover -s tests -v
 ```
+
+The [standalone replay](replay.py) starts from the text grid and checks
+the coordinates against both JSON and the Lean list. It uses row and
+column vectors and reads the three literal turn blocks from
+[Corner.Record](../../lean/Corner/Record.lean). Every turn in the next
+128 laps after step 23,405 agrees. Step 1,398,637 ends at $(-268,296)$
+facing north. Each turn digest covers all moves from the beginning
+through the indicated step, encoded as ASCII `R` and `L` with no
+separators or trailing newline. The infinite conclusion uses the
+projection theorem.
 
 The [chronological search](../../search/chronology/README.md) includes
 separate commands for reconstructing the crossing lists and generating
@@ -96,6 +112,14 @@ axiom, skipped theorem or dependency on a skipped declaration. The final
 command also passed. It replayed all 1,223 safe declarations in a fresh
 kernel environment, including the eight target theorems.
 See the [verification notes](../../VERIFICATION.md#checks-after-compilation).
+
+For a negative control we copied `FlatGrid.lean` and the grid into
+an isolated directory with the same relative paths. We moved the
+mark at row 0, column 10 to column 9, preserving the size, population
+and ant pose. The format check still passed. Lean rejected the altered
+copy at `input_eq`, which compares every marked coordinate with the
+proved input. The standalone reader also rejected the discrepancy
+with `seed.json`. The published file was unchanged.
 
 The board adapts [Muller's example](../../SOURCES.md#muller) under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The path

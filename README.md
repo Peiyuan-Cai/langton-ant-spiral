@@ -7,7 +7,7 @@ comparison pose for the rectangular spiral $(2,0)$. Lean proves that
 its turns have no positive eventual period, ruling out the standard
 104-step highway. The global minimum is open.
 
-[Coordinates](rectangles/flat/seed.json) · [Text grid](rectangles/flat/board.txt) · [Lean proof](lean/FlatSeed.lean) · [Checks and history](rectangles/flat/README.md) · [Initial board](figures/flat.svg)
+[Coordinates](rectangles/flat/seed.json) · [Text grid](rectangles/flat/board.txt) · [Lean proof](lean/FlatSeed.lean) · [Checks and history](rectangles/flat/README.md) · [Initial board](figures/flat.svg) · [126-cell verification transcript](rectangles/flat/verification.txt)
 
 ![A 126-mark start, the certified checkpoint and twenty further laps](figures/flat-growth.svg)
 

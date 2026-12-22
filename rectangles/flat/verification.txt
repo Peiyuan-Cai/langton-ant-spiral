@@ -1,0 +1,120 @@
+Verification of the 126-cell spiral seed
+22 December 2026
+
+File hashes (SHA-256)
+---------------------
+38ae86c4f7c7e0288e8a396cf384f47d25b06551c5b58e14afeea4d61e79a496  rectangles/flat/board.txt
+261459bef40e4ea0c1ec09269294ab1b7b990cc95d80bd44ff3ffba1638b873e  rectangles/flat/seed.json
+ea766c590d592998572f5534e3c6ed75c5cc2d1300ab8fc56122adfc4d019dc5  lean/FlatGrid.lean
+8f34977d1d450755b4794221af378466ed40bd8361aed254a3916eadfcd74d8a  lean/FlatSeed.lean
+a740a92edb567eaf6eacf0c04e9e8fd7bbf6c8b5004b3c65030765af1b777f65  lean/FlatSeed/Input.lean
+63f90ccd2b0b417a9bd7a3e6a4c9ed7824d5ddebf8ca78828cd7d0165b9cec93  lean/Inventory.lean
+bf9a190f3ec8b444011311790db215f04079e017eaf9b069521e635a533f5a84  lean/KernelAudit.lean
+f16256e5a2fbd9d6f1698b17aa3e11edcfeb0d1f91267fb6d29e929df9913ca3  lean/lake-manifest.json
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean/lean-toolchain
+
+Text grid replay (rectangles/flat/replay.py)
+--------------------------------------------
+126 initial marks, last first read at step 9390
+23405 turns, 0 full laps, 2069 marks, (-12, 40) north
+Turn SHA-256 149e74e4826d3a82be62e5dee6004a1f9432e972a14a93c72aa4db5b998a149f
+100045 turns, 20 full laps, 4709 marks, (-52, 80) north
+Turn SHA-256 7d0f7576a3e744df7e7c4e3054527d64eff4a20ac8fef159951a926bd946d068
+1398637 turns, 128 full laps, 18965 marks, (-268, 296) north
+Turn SHA-256 5c7e516a04f904f7ddaf593443c1419d12b16db2459f2efb267abd7e4ad9a881
+
+Projection check (rectangles/check.py --laps 20)
+------------------------------------------------
+count=126, delay=23405, x=2, y=0, pose=(-12, 40) north
+initial state sha256:e8bade225ae9d8ea0892a07495caef97543383b81680e4eaec56da1cb9e3de51
+all marks read by 9390, end=2069, preimage=773
+difference=1296, image=1193, closure=1504, hits=0
+PASS. The guard is clear. Also checked 20 complete laps.
+
+Lean toolchain and build
+------------------------
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lake build FlatSeed
+Build completed successfully.
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 FlatSeed.lean
+-----------------------------------------------------------------------
+'FlatSeed.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.initial_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.laps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.not_highway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatSeed.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 FlatGrid.lean
+-----------------------------------------------------------------------
+'FlatGrid.format_ok' does not depend on any axioms
+'FlatGrid.board_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FlatGrid.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run Inventory.lean FlatSeed
+---------------------------------------------------------------------------------------
+Safe axioms: 0. Unsafe compiler placeholders: 39. No skipped theorem and no dependencies on skipped declarations.
+38 modules. 2368 declarations. 1223 safe, 874 of them theorems. 1145 partial or unsafe.
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run KernelAudit.lean FlatSeed
+-----------------------------------------------------------------------------------------
+Replaying Challenge (27 declarations)
+Replaying Corner.Walk (70 declarations)
+Replaying Corner.Bits (37 declarations)
+Replaying Corner.Grid (44 declarations)
+Replaying Corner.Initial (7 declarations)
+Replaying Corner.Record (32 declarations)
+Replaying Corner.Slide (90 declarations)
+Replaying Corner.Motion (81 declarations)
+Replaying Corner.Timeline (44 declarations)
+Replaying Corner.Observed (52 declarations)
+Replaying Corner.Finite (4 declarations)
+Replaying Corner.Counts (7 declarations)
+Replaying Corner.Rule (23 declarations)
+Replaying Corner.Match (13 declarations)
+Replaying Corner.Clearance (96 declarations)
+Replaying Corner.DotTest (11 declarations)
+Replaying Corner.Marked (8 declarations)
+Replaying Corner.Comparison (8 declarations)
+Replaying Corner.Dots (19 declarations)
+Replaying Corner.Induction (24 declarations)
+Replaying Corner.Period (26 declarations)
+Replaying Corner.Main (12 declarations)
+Replaying SmallSeed.Buffer (48 declarations)
+Replaying SmallSeed.Bridge (148 declarations)
+Replaying RectXY.Basic (55 declarations)
+Replaying RectXY.Geometry (60 declarations)
+Replaying RectXY.Coupling (25 declarations)
+Replaying RectXY (25 declarations)
+Replaying SmallSeed.Prefix (6 declarations)
+Replaying SmallSeed.Fast (30 declarations)
+Replaying RectXY.Prefix (20 declarations)
+Replaying FlatSeed.Input (26 declarations)
+Replaying FlatSeed.ReplayA (6 declarations)
+Replaying FlatSeed.ReplayB (6 declarations)
+Replaying FlatSeed.ReplayC (6 declarations)
+Replaying FlatSeed.ReplayD (8 declarations)
+Replaying FlatSeed.Verified (15 declarations)
+Replaying FlatSeed (4 declarations)
+Checked FlatSeed.verified
+Checked FlatSeed.cardinality
+Checked FlatSeed.initial_color
+Checked FlatSeed.joined
+Checked FlatSeed.laps
+Checked FlatSeed.nonperiodic
+Checked FlatSeed.not_highway
+Checked FlatSeed.counterexample
+PASS. Replayed 1223 declarations from 38 local modules. Skipped 1145 partial or unsafe declarations.
+
+Negative control
+----------------
+One mark in a copy of row 0 was moved from column 10 to column 9.
+The header, dimensions and count of 126 were unchanged.
+The Python reader rejected the coordinate mismatch.
+Lean rejected the grid at the proof of FlatGrid.input_eq.
+FlatGrid.lean:37:5: error: tactic 'decide' proved that the proposition
+  cells = List.map (fun z => Corner.physical (FlatSeed.candidate.start.tr z)) FlatSeed.candidate.input
+is false
