@@ -33,7 +33,7 @@ def advance(board, change):
     return new, natural(change["steps"])
 
 
-def test_record(row, parents, windows, export):
+def test_record(row, parents, windows, export, save_edits=False):
     count = natural(row["count"])
     parent = natural(row["parent"])
     require(parent in parents and 0 < count < min(parents), "Invalid record order")
@@ -52,6 +52,8 @@ def test_record(row, parents, windows, export):
         else:
             new, t = advance(old, change)
         result, _ = check(new, t, k)
+        if export and save_edits:
+            write(export / f"edit-{parent}-{i}.in", new, t)
         if export and "contract" in change:
             write(export / f"contract-{parent}-{i}.in", new, t)
         if "rect" in change:
@@ -76,7 +78,10 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--windows", action="store_true", help="check exterior words and residues")
     ap.add_argument("--export", type=Path, metavar="DIR", help="write verified optimizer inputs")
+    ap.add_argument("--save-edits", action="store_true", help="export intermediate boards too")
     args = ap.parse_args()
+    if args.save_edits and not args.export:
+        ap.error("--save-edits requires --export")
     if args.export:
         args.export.mkdir(parents=True, exist_ok=True)
     seed = load_seed(ROOT / "seed.json")
@@ -86,7 +91,7 @@ def main():
     parents = {173: seed}
     index = read_json((DIR / "index.json").read_text())
     require(index, "Empty record list")
-    edits = sum(test_record(row, parents, args.windows, args.export) for row in index)
+    edits = sum(test_record(row, parents, args.windows, args.export, args.save_edits) for row in index)
     print(f"PASS: {edits} edits, {len(index)} records. Smallest checked here: {min(parents)}.")
 
 

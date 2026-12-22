@@ -141,3 +141,75 @@ A site $(x,y)$ is encoded as $128(y+64)+x+64$. The first 159-cell
 solution appeared at iteration 13,073, counting from zero. The
 [recorded changes](README.md#how-the-search-progressed) are sufficient
 to check each board without rerunning this search.
+
+## Bending the four strips
+
+The first [three changes from 159](158/history.jsonl) prepare the next
+search. We combine two compatible local alternatives, bringing the count
+to 161. The second change removes a connector from each side. Near the
+middle of the board, a straight strip can intersect several pieces of
+the trajectory that would all have to be replaced. Here we allow the
+strip to bend between rows. A row `[v,a,b]` in `bends` changes the limits
+to $[a,b]$ starting at $v$, in the rotated coordinates above. Each new
+pair of limits persists until the next bend.
+
+| Side | Initial columns | Bends | Time change |
+|---|---|---:|---:|
+| North | $[-3,0]$ | 13 | −708 |
+| East | $[2,4]$ | 11 | −448 |
+| South | $[-1,2]$ | 4 | −556 |
+| West | $[4,7]$ | 0 | −292 |
+
+The pose moves from $(23,5)$ to $(21,3)$. The count rises to 171, while
+the time to the new comparison falls from 25,250 to 23,246. The strips
+remove 17 marks. Two more are removed during the corrections and 29 are
+inserted. The third
+change reuses a three-mark saving from a search in another geometry.
+This produces a start with 168 marks and a delay of 23,378. All three
+intermediate boards pass the full comparison check.
+
+![Three bending strips and the 156 to 155 edit](../figures/seams.svg)
+
+```sh
+python3 records/check.py --export "$w" --save-edits
+"$w/archive" "$w/741.in" "$w/edit-159-3.in" 1 "$w/r" 12699 803513 6 37700
+for n in 158 157 156 155; do
+    cmp "$w/r$n.in" "$w/$n.in"
+done
+```
+
+The 155-cell board appears at iteration 12,698. The last improvement
+also has a short, deterministic reproduction. Keep the 156-cell board
+fixed outside $[17,25]\times[-15,-12]$ and try every layout of zero, one
+or two marks inside. There are $1+36+630=667$ layouts. Require the
+comparison pose and guard for lap 1 within 23,502 moves. Exactly one
+passes. It replaces $(19,-14),(23,-12),(25,-13)$ by $(17,-12),(20,-15)$
+and reaches the comparison pose after 23,426 moves. Uniqueness is
+restricted to this window, target and time limit.
+
+```sh
+python3 search/window.py
+```
+
+## From 155 to 152
+
+The [proposal file](../search/hints/kpc155.arc) contains 420 alternatives
+in sampling order. Its first contribution to the winning path changes
+16 sites in the northeast. That alternative comes from a separate run
+on 156 cells. We checked that its eleven intermediate changes can be
+made after the southeast edit that reaches 155. At each stage the
+southeast edit saves 76 moves. The [history to 154](154/history.jsonl)
+spells out those eleven changes, then four more.
+
+```sh
+"$w/archive" "$w/741.in" "$w/155.in" 1 "$w/kz" 1124 583511 6 31500 \
+    search/hints/kpc155.arc
+for n in 154 152; do
+    cmp "$w/kz$n.in" "$w/$n.in"
+done
+```
+
+The search reaches 152 at iteration 1,123. The [last three edits](152/history.jsonl)
+add two marks at $(15,25),(16,25)$, replace four marks by two, then
+remove the temporary pair. They take the population through 156 and
+154 to 152. No intermediate board of size 153 is required.

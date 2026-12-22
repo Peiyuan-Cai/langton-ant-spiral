@@ -17,40 +17,40 @@ theorem verified : Checks candidate where
   fits := by decide +kernel
   encoded := by decide +kernel
   distinct := by decide +kernel
-  replay := (chain ant0 (chain ant1 (chain ant2 (chain ant3 (chain ant4 (chain ant5 (chain ant6 (chain ant7 (chain ant8 (chain ant9 (chain ant10 (chain ant11 (chain ant12 ant13)))))))))))))
+  replay := (chain ant0 (chain ant1 (chain ant2 (chain ant3 (chain ant4 (chain ant5 (chain ant6 (chain ant7 (chain ant8 (chain ant9 (chain ant10 (chain ant11 ant12))))))))))))
   refReplay := by
-    have replayed := (chain ref0 (chain ref1 ref2))
+    have replayed := (chain ref0 ref1)
     exact replayed
   united := by decide +kernel
   projected := by decide +kernel
   closed := by decide +kernel
   clear := by decide +kernel
 
-theorem cardinality : candidate.board.card = 159 := verified.card
+theorem cardinality : candidate.board.card = 152 := verified.card
 
 theorem initial_color : decide ((0,0) ∈ candidate.board) = false :=
   verified.origin_color.trans (by decide +kernel)
 
 theorem counterexample :
-    ∃ X : Finset Cell, X.card = 159 ∧
+    ∃ X : Finset Cell, X.card = 152 ∧
       (∀ T P : Nat, 0 < P → ∃ t ≥ T, turn (run X t) ≠ turn (run X (t+P))) ∧
       ¬ ∃ T r : Nat, r < 104 ∧ ∀ j : Nat, w[(r+j)%104]? = some (turn (run X (T+j))) :=
   ⟨candidate.board,cardinality,verified.nonperiodic,verified.not_highway⟩
 
-theorem ref_time : clock candidate.lapNo = 5104 := by decide +kernel
+theorem ref_time : clock candidate.lapNo = 2488 := by decide +kernel
 
 theorem synchronized (t : Nat) :
-    pose (run candidate.board (25298 + t)) = candidate.start.frame (pose (run seed (5104 + t))) ∧
-    turn (run candidate.board (25298 + t)) = turn (run seed (5104 + t)) :=
+    pose (run candidate.board (23286 + t)) = candidate.start.frame (pose (run seed (2488 + t))) ∧
+    turn (run candidate.board (23286 + t)) = turn (run seed (2488 + t)) :=
   ⟨(verified.sync t).1,verified.turns t⟩
 
 
 /-- Conditional optimality for this exact turn prefix, with the head normalized.
 This places no restriction on the size of a seed with a different prefix. -/
 theorem prefix_bound (B : Finset Cell)
-    (same : ∀ j < 18882, turn (run candidate.board j) = turn (run B j)) :
-    159 ≤ B.card :=
-  verified.prefix_bound (n:=18882) (chain ant0 (chain ant1 (chain ant2 (chain ant3 (chain ant4 (chain ant5 (chain ant6 (chain ant7 (chain ant8 ant9))))))))) same
+    (same : ∀ j < 17158, turn (run candidate.board j) = turn (run B j)) :
+    152 ≤ B.card :=
+  verified.prefix_bound (n:=17158) (chain ant0 (chain ant1 (chain ant2 (chain ant3 (chain ant4 (chain ant5 (chain ant6 (chain ant7 ant8)))))))) same
 
 #print axioms prefix_bound
 end RecordSeed

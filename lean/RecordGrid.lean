@@ -7,23 +7,23 @@ set_option Elab.async false
 set_option maxHeartbeats 500000000
 set_option maxRecDepth 200000
 
-private def raw : List Char := (include_str "../records/159/board.txt").toList
+private def raw : List Char := (include_str "../records/152/board.txt").toList
 private def readRows : Nat → List Char → List (List Char)
   | 0, _ => []
-  | t+1, text => text.take 56 :: readRows t (text.drop 56)
-private def rows := readRows 63 (raw.drop 8)
+  | t+1, text => text.take 52 :: readRows t (text.drop 52)
+private def rows := readRows 59 (raw.drop 8)
 
 theorem format_ok :
-    raw.take 8 = "29 49 0\n".toList ∧ raw.length = 3536 ∧
-    rows.all (fun row => row[55]? == some '\n' &&
-      (row.take 55).all (fun c => c == '.' || c == 'X')) = true :=
+    raw.take 8 = "29 45 0\n".toList ∧ raw.length = 3076 ∧
+    rows.all (fun row => row[51]? == some '\n' &&
+      (row.take 51).all (fun c => c == '.' || c == 'X')) = true :=
   by decide +kernel
 
-/-- Row 29, column 49 is the origin. Rotate the heading to north. -/
+/-- Row 29, column 45 is the origin. Rotate the heading to north. -/
 def cells : List Cell :=
-  (List.range 55).flatMap fun (j : Nat) =>
-    (List.range 63).reverse.filterMap fun (i : Nat) =>
-      let x : Int := (j : Int) - 49
+  (List.range 51).flatMap fun (j : Nat) =>
+    (List.range 59).reverse.filterMap fun (i : Nat) =>
+      let x : Int := (j : Int) - 45
       let y : Int := 29 - (i : Int)
       if (rows[i]?.bind fun row => row[j]?) == some 'X'
       then some (x,y)
@@ -43,7 +43,7 @@ theorem board_eq : board = RecordSeed.candidate.board := by
   simp only [SmallSeed.Data.board, List.mem_toFinset, List.mem_map, Finset.mem_image]
 
 theorem statement :
-    board.card = 159 ∧ (0,0) ∉ board ∧
+    board.card = 152 ∧ (0,0) ∉ board ∧
     (∀ T P : Nat, 0 < P → ∃ t ≥ T, turn (run board t) ≠ turn (run board (t+P))) ∧
     ¬ ∃ T r : Nat, r < 104 ∧ ∀ j : Nat, w[(r+j)%104]? = some (turn (run board (T+j))) := by
   rw [board_eq]

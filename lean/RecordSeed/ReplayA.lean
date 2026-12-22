@@ -8,23 +8,23 @@ set_option maxRecDepth 200000
 set_option maxHeartbeats 500000000
 
 theorem ant0 : drive 2048 candidate.start.beginPose candidate.before candidate.before =
-    some (((-11, 23), (0, 1)), ant0Board, ant0Pending) := by
-  apply Fast.sound (p:=8988) (d:=0)
+    some (((-15, 15), (0, 1)), ant0Board, ant0Pending) := by
+  apply Fast.sound (p:=8728) (d:=0)
   decide +kernel
 
-theorem ant4 : drive 2048 ((11, 7), (0, 1)) ant3Board ant3Pending =
-    some (((19, -21), (0, -1)), ant4Board, ant4Pending) := by
-  apply Fast.sound (p:=9234) (d:=0)
+theorem ant4 : drive 2048 ((-19, 3), (0, -1)) ant3Board ant3Pending =
+    some (((-23, 3), (0, 1)), ant4Board, ant4Pending) := by
+  apply Fast.sound (p:=8688) (d:=2)
   decide +kernel
 
-theorem ant8 : drive 2048 ((19, 5), (0, 1)) ant7Board ant7Pending =
-    some (((11, -19), (0, 1)), ant8Board, ant8Pending) := by
-  apply Fast.sound (p:=8984) (d:=0)
+theorem ant10 : drive 2048 ((-27, -3), (0, 1)) ant9Board ant9Pending =
+    some (((15, 37), (0, -1)), ant10Board, ant10Pending) := by
+  apply Fast.sound (p:=7906) (d:=0)
   decide +kernel
 
-theorem ref1 : drive 2048 ((38, 32), (0, -1)) ref0Board ref0Pending =
-    some (((32, -32), (0, -1)), ref1Board, ref1Pending) := by
-  apply Fast.sound (p:=12486) (d:=2)
+theorem ant12 : drive 758 ((31, -5), (0, 1)) ant11Board ant11Pending =
+    some (candidate.arrival, candidate.after, candidate.unread) := by
+  apply Fast.sound (p:=7706) (d:=0)
   decide +kernel
 
 end RecordSeed

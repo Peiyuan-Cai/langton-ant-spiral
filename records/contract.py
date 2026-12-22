@@ -21,21 +21,36 @@ def contract(board, delay, lap, data):
     require(0 < depth <= lap, "Bad contraction depth")
     h = 2 * depth
     sides = [data[label] for label in ("north", "east", "south", "west")]
+    # A row [v, a, b] in bends moves the two column limits starting
+    # at outward coordinate v. The new limits persist until the next row.
     strips = []
     for record in sides:
         a, b = record["columns"]
         require(type(a) is int and type(b) is int and a <= b, "Bad strip")
         require(type(record["time_change"]) is int, "Bad time change")
-        strips.append((a - h, b + h))
+        bands = [(0, a - h, b + h)]
+        for v, a, b in record.get("bends", []):
+            require(type(v) is int and v > bands[-1][0], "Unordered bends")
+            require(type(a) is int and type(b) is int and a <= b, "Bad bend")
+            bands.append((v, a - h, b + h))
+        strips.append(bands)
+
+    def bounds(side, v):
+        for start, lo, hi in reversed(strips[side]):
+            if v >= start:
+                return lo, hi
+        raise ValueError("Unexpected side of the seam")
 
     def inside(p, side):
         u, v = rotate(p, side)
-        lo, hi = strips[side]
-        return v > 0 and lo <= u <= hi
+        if v <= 0:
+            return False
+        lo, hi = bounds(side, v)
+        return lo <= u <= hi
 
     def shift(p, side):
-        u, _ = rotate(p, side)
-        lo, hi = strips[side]
+        u, v = rotate(p, side)
+        lo, hi = bounds(side, v)
         require(u < lo or u > hi, "Point lies on an ambiguous seam")
         return h if u < lo else -h
 
