@@ -15,6 +15,7 @@ stays on `main`. Its files at the repository root and its paper are preserved he
 
 ## Research results
 
+- [Zero or one initial black cell](bounds/one/README.md) always leads to the standard highway. This independent check of a known result uses 22 infinite rays and 1,607 finite placements. Lean checks the insertion argument. A separate C++ program checks the trajectories and inequalities.
 - [Post-build Lean checks](VERIFICATION.md#checks-after-compilation) identify the exact text grid with the formal input and replay the proof terms in a fresh kernel environment.
 - [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
 - [Startup bounds](bounds/README.md) give the exact minimum of **731** for an immediate reference suffix and **724** when the ant may take up to 96 preliminary steps. They concern the specified infinite turn sequence.

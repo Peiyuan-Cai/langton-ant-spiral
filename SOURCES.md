@@ -39,6 +39,7 @@ Maren Ellwood (pen name), [*A 231-Cell Seed for the Expanding Spiral of Langtonâ
 
 ## Lower bounds
 
+[Hao Ke's one-cell analysis](https://github.com/kehao95/langtons-ant-core/tree/3e9fa6229cc5667e2869887d21e07c6ea55697a5/one_black) and the two-cell project linked below motivated our [independent one-cell check](bounds/one/README.md). The new checker and hints are generated from the ant rule. Our Lean lemmas cover the insertion of repeated blocks and the consistency of finite prefixes. The trajectory tests are separate.
 The [two-cell Lean project](https://github.com/imfinn/langton-two-black/tree/55d4e6d3c6ecb99f4271d34cc05aea12e2f1e8ae) treats unbounded placements. A separate [computer-assisted analysis of three initial cells](https://github.com/Mutsu-Saki-841/Langton-Highway/tree/0912c96467d1c3bc94b8e6fadd888d92b23f0edd/volume-ii/paper) reports eventual highways for all such placements. Taken together these reports would put the minimum at least at 4. We did not independently rebuild those projects. Neither is needed for the 173-cell upper bound.
 
 The lower bound in our [Lean proof](lean/SmallSeed/Verified.lean) concerns a prescribed 19,734-turn prefix. It gives no universal restriction on the turn word of another seed.
