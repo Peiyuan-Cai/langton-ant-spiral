@@ -57,6 +57,9 @@ name = "RectXYSigned"
 [[lean_lib]]
 name = "NarrowSeed"
 
+[[lean_lib]]
+name = "SlimSeed"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

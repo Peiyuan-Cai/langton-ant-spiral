@@ -1,21 +1,22 @@
 # Searching for smaller spiral seeds
 
-The smallest seed certified on this branch has **137 initial black cells**.
-The ant starts on white and reaches a tall rectangular spiral at step
-**21,040**. Its turns have no positive eventual period. This rules out
+The smallest seed certified on this branch has **134 initial black cells**.
+The ant starts on white and reaches the rectangular spiral with parameters $(0,2)$ at step
+**23,044**. Its turns have no positive eventual period. This rules out
 the standard 104-step highway. The global minimum remains unknown.
 
-[Coordinates](rectangles/narrow/seed.json) · [Text grid](rectangles/narrow/board.txt) · [Lean proof](lean/NarrowSeed.lean) · [Checks and history](rectangles/narrow/README.md) · [Initial board](figures/narrow.svg)
+[Coordinates](rectangles/slim/seed.json) · [Text grid](rectangles/slim/board.txt) · [Lean proof](lean/SlimSeed.lean) · [Checks and history](rectangles/slim/README.md) · [Initial board](figures/slim.svg)
 
-![Initial marks, exact comparison and later expansion](figures/narrow-growth.svg)
+![Initial marks, exact comparison and later expansion](figures/slim-growth.svg)
 
-The [142-cell square](records/README.md) and the [145-cell wide rectangle](rectangles/README.md) give two other turn sequences. No pair of these three trajectories shares a common infinite turn suffix.
+The [137-cell tall](rectangles/narrow/README.md), [142-cell square](records/README.md) and [145-cell wide](rectangles/README.md) examples have three other shapes. No two of these four trajectories share an infinite turn suffix.
 
 The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
 stays on `main`. Its files at the repository root and its paper are preserved here.
 
 ## Research results
 
+- [Three compatible edits](rectangles/slim/README.md) each save one mark after a second contraction. A [separate local solver](search/south/README.md) recovers two more while preserving 17,816 exterior reads. Seven later edits yield 134.
 - [A 137-cell start](rectangles/narrow/README.md) reaches the tall spiral after shortening a square and changing the starting pose. The [92 edits](rectangles/narrow/history.jsonl) begin at a 143-cell square.
 - [Rectangular spirals](rectangles/README.md) use a **145-cell wide board** and a **159-cell tall board**. [RectResults](lean/RectResults.lean) proves the infinite family and the absence of common turn suffixes between the different shapes.
 - [The square spiral](records/README.md) needs at most 142 marks. The [search log](records/SEARCH.md) gives reproduction commands for all 324 edits from 173.

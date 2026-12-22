@@ -8,7 +8,7 @@ open Lean
 
 private def localModule (n : Name) : Bool :=
   [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
     `RectXYFrontier, `RectXYOptimal, `RectXYStartup].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
@@ -80,7 +80,7 @@ private def verifyAll (target : Name) : IO Unit := do
        `RectXY.Family.family, `RectXY.Family.cardinality, `RectXY.distinct,
        `RectXY.rigidity, `RectXY.history_project, `RectXY.Joined.forever] ++
         (rectGoals.map fun g => `TallSeed ++ g) ++ (rectGoals.map fun g => `WideSeed ++ g)
-    else if target == `TallSeed || target == `WideSeed || target == `NarrowSeed then
+    else if target == `TallSeed || target == `WideSeed || target == `NarrowSeed || target == `SlimSeed then
       rectGoals.map fun g => target ++ g
     else `Ant.theorem1 :: goals.map (fun g => target ++ g)
   for n in requested do
@@ -98,6 +98,7 @@ def main (args : List String) : IO Unit :=
   | ["WideSeed"] => verifyAll `WideSeed
   | ["RectResults"] => verifyAll `RectResults
   | ["NarrowSeed"] => verifyAll `NarrowSeed
+  | ["SlimSeed"] => verifyAll `SlimSeed
   | ["Isolation"] => verifyAll `Isolation
   | ["RectXYPeriod"] => verifyAll `RectXYPeriod
   | ["RectXYSigned"] => verifyAll `RectXYSigned

@@ -36,3 +36,4 @@ def draw(name):
 
 if __name__ == "__main__":
     draw("narrow")
+    draw("slim")

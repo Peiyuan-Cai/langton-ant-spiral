@@ -83,32 +83,30 @@ def fold(board, t, details):
     return Board(frozenset(marks), pos, board.heading), natural(t)
 
 
-def search_mask(file, late=False):
+def search_mask(file, *, origin, word, height, size):
     """Derive the finite part of the required colors for the optional solver."""
-    expect = expand(reference().black, 0, 1)
+    expect = expand(reference().black, 0, height)
     _, _, foot = target(0)
     initial, final = {}, {}
-    origin = (-8, 42) if late else ENTRANCE
     p, d = origin, 0
-    for black in b"" if late else shortened():
+    for black in word:
         require(final.get(p, black) == black, "Invalid prescribed word")
         initial.setdefault(p, black)
         final[p] = 1 - black
         d = (d + 1 - 2 * black) % 4
         dx, dy = STEP[d]
         p = p[0] + dx, p[1] + dy
-    require((p, d) == ((-8, 42), 0), "Incorrect handoff")
+    require((p, d) == ((-8, 40 + 2 * height), 0), "Incorrect handoff")
     for x in range(-64, 64):
         for y in range(-64, 64):
             p = x, y
-            if close([back(p, 0, 1)]).isdisjoint(foot):
+            if close([back(p, 0, height)]).isdisjoint(foot):
                 continue
             bit = int(p in expect)
             require(final.get(p, bit) == bit, "Inconsistent handoff")
             initial.setdefault(p, bit)
     require(
-        (len(initial), sum(initial.values()))
-        == ((12258, 757) if late else (12746, 725)),
+        (len(initial), sum(initial.values())) == size,
         "Unexpected mask",
     )
     with file.open("w") as output:
@@ -117,7 +115,7 @@ def search_mask(file, late=False):
             print(*p, bit, file=output)
 
 
-def replay(windows=False, export=None):
+def replay(windows=False, export=None, *, until=None):
     b, t, k = load_seed(ROOT / "records/143/seed.json")
     require(k == 0, "Expected the square at lap zero")
     extra = shortened()
@@ -153,6 +151,8 @@ def replay(windows=False, export=None):
             if i > 1:
                 write(export / f"late-{i}.in", after, delay + len(extra))
         b, t = after, delay
+        if i == until:
+            return b, t
     require(
         len(rows) > 1 and (b, t + len(extra), 0, 1) == load("narrow"),
         "Wrong final seed",
@@ -175,6 +175,18 @@ if __name__ == "__main__":
     args = ap.parse_args()
     if args.export:
         args.export.mkdir(parents=True, exist_ok=True)
-        search_mask(args.export / "m1_0.goal")
-        search_mask(args.export / "0_1.goal", late=True)
+        search_mask(
+            args.export / "m1_0.goal",
+            origin=ENTRANCE,
+            word=shortened(),
+            height=1,
+            size=(12746, 725),
+        )
+        search_mask(
+            args.export / "0_1.goal",
+            origin=(-8, 42),
+            word=b"",
+            height=1,
+            size=(12258, 757),
+        )
     replay(args.windows, args.export)

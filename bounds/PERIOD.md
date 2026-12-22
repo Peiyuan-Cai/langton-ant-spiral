@@ -245,4 +245,5 @@ A separate kernel replay checked 1,484 logical declarations across
 37 local modules for `RectXYPeriod`. The inventory for `RectXYSigned`
 contains 2,387 logical declarations across 69 modules, including
 1,818 theorems. It found no local logical axiom, skipped theorem or
-logical dependency on a skipped declaration. See the [trust boundary](../VERIFICATION.md#checks-after-compilation).
+logical dependency on a skipped declaration. A separate kernel replay
+also checked all 2,387 safe declarations for `RectXYSigned`. See the [trust boundary](../VERIFICATION.md#checks-after-compilation).
