@@ -1,26 +1,26 @@
-# A 142-cell seed for the square spiral
+# A 133-cell seed for the square spiral
 
-[Coordinates](142/seed.json) · [Text grid](142/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
+[Coordinates](133/seed.json) · [Text grid](133/board.txt) · [Initial board](../figures/current.svg) · [Lean theorem](../lean/RecordSeed.lean)
 
-The ant starts at $(19, 1)$ facing north on a white cell.
+The ant starts at $(18, 1)$ facing east on a white cell.
 It turns right on white or left on black, flips the cell, then moves one
-unit. All unlisted sites are white. The grid is 55 rows by 47 columns.
-Row $i$ and column $j$, counted from zero, give $(j-22,30-i)$.
+unit. All unlisted sites are white. The grid is 47 rows by 37 columns.
+Row $i$ and column $j$, counted from zero, give $(j-18,26-i)$.
 
-After **20,978** moves the ant and Gundersen's reference at step
+After **20,637** moves the ant and Gundersen's reference at step
 **0** both face north at $(-8, 40)$. This is the beginning of
-reference lap 0. Their boards differ at 1,289 cells. At lap zero the projection leaves the 1,289 sites unchanged.
+reference lap 0. Their boards differ at 1,215 cells. At lap zero the projection leaves the 1,215 sites unchanged.
 The closure under further applications
-contains 2,105 sites and misses all 1,277 first-lap sites. Thus none of
+contains 1,841 sites and misses all 1,277 first-lap sites. Thus none of
 the differences can be read in any future lap. The [comparison argument](../README.md#why-the-spiral-continues-forever)
 works with the appropriate power of the partner map for each lap.
 
-The common turn sequence starts at steps 20,978 and 0. There is no earlier reference turn. Two different lags would make the reference eventually periodic.
+The common turn sequence starts at steps 20,637 and 0. There is no earlier reference turn. Two different lags would make the reference eventually periodic.
 
-All initial black cells are read in the first 15,726 steps.
+All initial black cells are read in the first 10,710 steps.
 `RecordSeed.prefix_bound` proves that any board producing that exact prefix
-requires at least 142 initial black cells. A different prefix could use fewer.
-The unconditional result here is an **upper bound of 142**. The global
+requires at least 133 initial black cells. A different prefix could use fewer.
+This gives an **upper bound of 133**. The global
 minimum is unknown.
 
 ## Reproduce the checks
@@ -28,7 +28,7 @@ minimum is unknown.
 Run from the repository root. The Python checks use the standard library.
 
 ```sh
-python3 verify.py records/142/seed.json
+python3 verify.py records/133/seed.json
 python3 records/check.py --windows
 python3 records/prove.py --check
 python3 -m unittest discover -s tests -v
@@ -40,11 +40,14 @@ check the earliest matching turns, the coordinate list, text grid, replay
 checkpoints and projected guard. Negative cases include deleting the last
 initial mark read and changing the comparison time.
 
-The 142-cell target was built with Lean 4.19.0. We checked its root source
+The 133-cell target was built with Lean 4.19.0. We checked its root source
 again after compilation at trust level zero, proved the text grid statement
 and checked the declaration inventory. No theorem was skipped and no
-local logical axiom was found. A fresh kernel replay also checked
-1035 declarations from 33 local modules.
+local logical axiom was found.
+
+The final command below is an additional optional check. It replays every
+safe local declaration in a fresh Lean environment. The results above
+cover the preceding commands.
 
 ```sh
 cd lean
@@ -71,7 +74,7 @@ infinite future.
 
 Each row links to the initial board and all changes from the named parent.
 `T` counts moves until the comparison. The final column counts the moves
-needed to read every initial black cell. All 324 changes have been checked
+needed to read every initial black cell. All 595 changes have been checked
 by reconstructing the board and certifying its join independently.
 
 | Cells | Parent | Edits | T | Lap | Differences | Closure | All read by |
@@ -101,8 +104,20 @@ by reconstructing the board and certifying its join independently.
 | [144](144/seed.json) | 145 | [6](144/history.jsonl) | 21,102 | 0 | 1,315 | 2,098 | 15,850 |
 | [143](143/seed.json) | 144 | [28](143/history.jsonl) | 21,430 | 0 | 1,318 | 2,092 | 16,178 |
 | [142](142/seed.json) | 143 | [4](142/history.jsonl) | 20,978 | 0 | 1,289 | 2,105 | 15,726 |
+| [133](133/seed.json) | 143 | [271](133/history.jsonl) | 20,637 | 0 | 1,215 | 1,841 | 10,710 |
 
-The [146-cell history](146/history.jsonl) starts after the first 78 edits of the [wide search](../rectangles/wide/history.jsonl). The verifier reads the shared part from that file. The [splice](../search/mosaic/README.md) and [local profiles](../search/profiles/README.md) explain the final two improvements.
+The [146-cell history](146/history.jsonl) starts after the first 78 edits of
+the [wide search](../rectangles/wide/history.jsonl). The verifier reads that
+part from the shared file. The [crossing lists](../search/mosaic/README.md)
+and [local changes](../search/profiles/README.md) give two steps on the
+path to 142. The route to **133** branches at **143**. It uses the first
+part of the [137-cell](../rectangles/narrow/README.md) and
+[134-cell](../rectangles/slim/README.md) searches, then shortens the
+vertical sides twice. The [chronological construction](../search/chronology/README.md)
+allows two visits to the same cell to move in different directions.
+[Rebuilding the history](chronology.py) gives all 271 edits from 143.
+The plot follows only the 591 edits on the route to 133. The table also
+includes the four edits on the branch to 142.
 
 ![Changes in population and duration on the path to the latest seed](../figures/research-edits.svg)
 

@@ -7,26 +7,26 @@ set_option Elab.async false
 set_option maxHeartbeats 500000000
 set_option maxRecDepth 200000
 
-private def raw : List Char := (include_str "../records/142/board.txt").toList
+private def raw : List Char := (include_str "../records/133/board.txt").toList
 private def readRows : Nat → List Char → List (List Char)
   | 0, _ => []
-  | t+1, text => text.take 48 :: readRows t (text.drop 48)
-private def rows := readRows 55 (raw.drop 8)
+  | t+1, text => text.take 38 :: readRows t (text.drop 38)
+private def rows := readRows 47 (raw.drop 8)
 
 theorem format_ok :
-    raw.take 8 = "29 41 0\n".toList ∧ raw.length = 2648 ∧
-    rows.all (fun row => row[47]? == some '\n' &&
-      (row.take 47).all (fun c => c == '.' || c == 'X')) = true :=
+    raw.take 8 = "25 36 1\n".toList ∧ raw.length = 1794 ∧
+    rows.all (fun row => row[37]? == some '\n' &&
+      (row.take 37).all (fun c => c == '.' || c == 'X')) = true :=
   by decide +kernel
 
-/-- Row 29, column 41 is the origin. Rotate the heading to north. -/
+/-- Row 25, column 36 is the origin. Rotate the heading to north. -/
 def cells : List Cell :=
-  (List.range 47).flatMap fun (j : Nat) =>
-    (List.range 55).reverse.filterMap fun (i : Nat) =>
-      let x : Int := (j : Int) - 41
-      let y : Int := 29 - (i : Int)
+  (List.range 37).flatMap fun (j : Nat) =>
+    (List.range 47).reverse.filterMap fun (i : Nat) =>
+      let x : Int := (j : Int) - 36
+      let y : Int := 25 - (i : Int)
       if (rows[i]?.bind fun row => row[j]?) == some 'X'
-      then some (x,y)
+      then some (-y,x)
       else none
 
 def board := cells.toFinset
@@ -43,7 +43,7 @@ theorem board_eq : board = RecordSeed.candidate.board := by
   simp only [SmallSeed.Data.board, List.mem_toFinset, List.mem_map, Finset.mem_image]
 
 theorem statement :
-    board.card = 142 ∧ (0,0) ∉ board ∧
+    board.card = 133 ∧ (0,0) ∉ board ∧
     (∀ T P : Nat, 0 < P → ∃ t ≥ T, turn (run board t) ≠ turn (run board (t+P))) ∧
     ¬ ∃ T r : Nat, r < 104 ∧ ∀ j : Nat, w[(r+j)%104]? = some (turn (run board (T+j))) := by
   rw [board_eq]

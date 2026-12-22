@@ -1,25 +1,29 @@
 # Searching for smaller spiral seeds
 
-The smallest seed certified on this branch has **134 initial black cells**.
-The ant starts on white and reaches the rectangular spiral with parameters $(0,2)$ at step
-**23,044**. Its turns have no positive eventual period. This rules out
-the standard 104-step highway. The global minimum remains unknown.
+The smallest seed certified on this branch has **133 initial black cells**.
+After **20,637 steps** the ant reaches Gundersen's original comparison
+pose and follows the square spiral forever. It starts on a white cell
+at $(18,1)$ facing east. Its turns have no positive eventual period.
+The global minimum remains unknown.
 
-[Coordinates](rectangles/slim/seed.json) · [Text grid](rectangles/slim/board.txt) · [Lean proof](lean/SlimSeed.lean) · [Checks and history](rectangles/slim/README.md) · [Initial board](figures/slim.svg)
+[Coordinates](records/133/seed.json) · [Text grid](records/133/board.txt) · [Lean proof](lean/RecordSeed.lean) · [Search history](records/README.md) · [Initial board](figures/current.svg)
 
-![Initial marks, exact comparison and later expansion](figures/slim-growth.svg)
+![Changes since 173 marks and the expanding square](figures/research.svg)
 
-The [137-cell tall](rectangles/narrow/README.md), [142-cell square](records/README.md) and [145-cell wide](rectangles/README.md) examples have three other shapes. No two of these four trajectories share an infinite turn suffix.
+The [134-cell](rectangles/slim/README.md), [137-cell](rectangles/narrow/README.md)
+and [145-cell](rectangles/README.md) starts give three other shapes.
+[Their infinite turn sequences](bounds/EDGE_LEAN.md#suffix-classes-and-their-exact-costs)
+have no common suffix with each other or with the square.
 
 The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
 stays on `main`. Its files at the repository root and its paper are preserved here.
 
 ## Research results
 
+- [Two vertical contractions](search/chronology/README.md) give a **133-cell square**. The [edit log](records/SEARCH.md) covers the 591 changes on this path and the four on the branch to [142](records/142/seed.json).
 - [Three compatible edits](rectangles/slim/README.md) each save one mark after a second contraction. A [separate local solver](search/south/README.md) recovers two more while preserving 17,816 exterior reads. Seven later edits yield 134.
 - [A 137-cell start](rectangles/narrow/README.md) reaches the tall spiral after shortening a square and changing the starting pose. The [92 edits](rectangles/narrow/history.jsonl) begin at a 143-cell square.
 - [Rectangular spirals](rectangles/README.md) use a **145-cell wide board** and a **159-cell tall board**. [RectResults](lean/RectResults.lean) proves the infinite family and the absence of common turn suffixes between the different shapes.
-- [The square spiral](records/README.md) needs at most 142 marks. The [search log](records/SEARCH.md) gives reproduction commands for all 324 edits from 173.
 - [A crossing-list splice](search/mosaic/README.md) makes a 143-cell board out of two 144-cell boards. [All 256 assignments](search/mosaic/HISTORIES.md) of their local histories have been checked. A [change to the local trajectories](search/profiles/README.md) saves another mark.
 - [Shorter rectangles](bounds/FRONTIER.md) allow either axis to shrink by eight connector units. A [reduction to nine cases](bounds/PERIOD.md) and [Lean proofs](bounds/EDGE_LEAN.md) give exact costs for the whole family. At the smallest square, an immediate match needs at least 485 marks at the entrance or 475 at the cheapest phase. After $T$ preliminary steps, the sharp bound for any signed rectangle and any phase is $2N+T\ge950+32(x+y+16)$.
 - [The last disagreement](bounds/RELEASE.md) distinguishes the earliest possible join from later comparison times. A [splice test](bounds/SLIDING.md) uses this to avoid repeating the same cut. In reverse search, [128 of the 129 types](bounds/FORCED.md) force a fixed string of turns independent of the two side lengths.

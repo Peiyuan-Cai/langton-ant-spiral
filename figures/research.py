@@ -57,13 +57,17 @@ def grid(seed):
         f"The initial {n}-cell board",
         "The arrow marks the head. East is right and north is up.",
     )
-    require(seed.heading == 0, "Expected a north-facing seed")
+    arrow, direction = (("▲", "NORTH"), ("▶", "EAST"), ("▼", "SOUTH"), ("◀", "WEST"))[
+        seed.heading
+    ]
     c.text(86, 45, f"{n} black cells", 31, INK, 700)
     c.text(86, 83, "East is positive x. North is positive y.", 21, SOFT)
-    c.text(926, 45, f"▲   {seed.pos}    NORTH", 21, RED, 700, "end", 1)
+    c.text(926, 45, f"{arrow}   {seed.pos}    {direction}", 21, RED, 700, "end", 1)
     color = "black" if seed.pos in seed.black else "white"
     c.text(926, 83, f"The starting cell is {color}.", 21, SOFT, anchor="end")
-    c.field(86, 120, 840, 75, [(INK, seed.black)], seed.pos, grid=5)
+    c.field(
+        86, 120, 840, 75, [(INK, seed.black)], seed.pos, grid=5, heading=seed.heading
+    )
     c.save("current.svg")
 
 

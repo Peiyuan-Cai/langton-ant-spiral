@@ -81,6 +81,12 @@ def test_record(row, parents, windows, export, save_edits=False):
     n_windows = 0
     for i, line in enumerate(lines, 1):
         change = read_json(line)
+        if "target" in change:
+            require(count == 133 and "rect" not in change, "Unexpected target change")
+            pair = change.pop("target")
+            require(isinstance(pair, list) and len(pair) == 2, "Invalid target")
+            x, y = map(natural, pair)
+            require(x == 0 and y <= 2, "Unexpected contracted target")
         if "contract" in change or "reshape" in change:
             key = "contract" if "contract" in change else "reshape"
             require(set(change) == {key, "count", "steps"}, "Invalid contraction")

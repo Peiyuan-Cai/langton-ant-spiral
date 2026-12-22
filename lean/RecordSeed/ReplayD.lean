@@ -7,19 +7,19 @@ set_option Elab.async false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 500000000
 
-theorem ant3 : drive 2048 ((9, 3), (0, 1)) ant2Board ant2Pending =
-    some (((15, 5), (0, 1)), ant3Board, ant3Pending) := by
-  apply Fast.sound (p:=8716) (d:=0)
+theorem ant3 : drive 2048 ((10, 23), (1, 0)) ant2Board ant2Pending =
+    some (((-18, 21), (1, 0)), ant3Board, ant3Pending) := by
+  apply Fast.sound (p:=11297) (d:=1)
   decide +kernel
 
-theorem ant9 : drive 2048 ((-7, 29), (0, -1)) ant8Board ant8Pending =
-    some (((17, 37), (0, 1)), ant9Board, ant9Pending) := by
-  apply Fast.sound (p:=12054) (d:=2)
+theorem ant9 : drive 2048 ((-26, 27), (1, 0)) ant8Board ant8Pending =
+    some (((-20, 43), (1, 0)), ant9Board, ant9Pending) := by
+  apply Fast.sound (p:=11777) (d:=1)
   decide +kernel
 
-theorem ant11 : drive 498 ((37, 17), (0, 1)) ant10Board ant10Pending =
+theorem ant11 : drive 157 ((12, 39), (-1, 0)) ant10Board ant10Pending =
     some (candidate.arrival, candidate.after, candidate.unread) := by
-  apply Fast.sound (p:=10550) (d:=0)
+  apply Fast.sound (p:=13363) (d:=3)
   decide +kernel
 
 theorem ref0 : drive 0 origin Buffer.referenceMask 0 =

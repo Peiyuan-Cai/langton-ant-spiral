@@ -293,3 +293,47 @@ cmp "$w/rebuilt.in" "$w/142.in"
 One can also [move the comparison forward](../search/late/README.md)
 by $r$ complete laps. That removes exactly $16r^2+488r$ color constraints
 at the later boundary and allows additional trajectories.
+
+## From 143 to 133 by shortening the vertical sides
+
+The previous four changes lead to a separate branch. Starting again at
+143, use the first 69 edits of the [narrow search](../rectangles/narrow/README.md),
+followed by 64 edits, three compatible patches and three further
+changes from the [slim search](../rectangles/slim/README.md). This gives
+`cube135.in`. The [chronological contraction](../search/chronology/README.md)
+moves an ant's visits between two shifted copies of its old trajectory.
+It must preserve the order of crossings of a dividing line on both sides.
+
+The first vertical contraction yields 212 marks. After 61 reductions,
+the second starts at a different 135-cell donor. It gives 218 marks,
+and another 69 reductions give [133](133/seed.json). This path uses
+$69+64+6+1+61+1+69=271$ edits. Together with the first 320 changes
+from 173 it gives the [591-edit history](../figures/research-edits.svg).
+The following commands also check the four changes on the route to 142.
+
+```sh
+set -eu
+a=$(mktemp -d)
+b=$(mktemp -d)
+w=$(mktemp -d)
+g="$PWD/sources/gundersen741.txt"
+python3 rectangles/narrow.py --windows --export "$a"
+python3 rectangles/slim.py --windows --export "$b"
+(
+  cd search/chronology
+  python3 demo.py "$g" "$w"
+  python3 short.py "$w"
+  python3 square.py "$g" "$w"
+)
+python3 records/chronology.py "$a" "$b" "$w" > "$w/path.jsonl"
+cmp "$w/path.jsonl" records/133/history.jsonl
+python3 verify.py "$w/square133.json"
+python3 records/check.py --windows
+```
+
+The generated history records the comparison with the first suitable
+nonnegative pair after each edit. A `target` field switches the comparison
+to another rectangle and subsequent entries inherit that choice. For the
+final square, the contraction program checks an entrance at $(-2,-2)$
+after 16,045 turns. The two following laps take 4,592 turns, giving the
+20,637-step comparison with Gundersen's reference grid.
