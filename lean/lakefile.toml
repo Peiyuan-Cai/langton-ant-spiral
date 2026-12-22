@@ -18,6 +18,24 @@ name = "RecordSeed"
 [[lean_lib]]
 name = "Suffix"
 
+[[lean_lib]]
+name = "RectXY"
+
+[[lean_lib]]
+name = "RectXYFamily"
+
+[[lean_lib]]
+name = "RectXYDistinct"
+
+[[lean_lib]]
+name = "WideSeed"
+
+[[lean_lib]]
+name = "TallSeed"
+
+[[lean_lib]]
+name = "RectResults"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

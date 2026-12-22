@@ -1,13 +1,14 @@
 import Lean
 
 /-!
-Replay a seed and all its local dependencies against a fresh environment
-containing only external library dependencies. Run after building that seed.
+Replay a target and all its local dependencies against a fresh environment
+containing only external library dependencies. Run after building that target.
 -/
 open Lean
 
 private def localModule (n : Name) : Bool :=
-  [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix].any (fun p => p.isPrefixOf n)
+  [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
@@ -54,7 +55,18 @@ private def verifyAll (target : Name) : IO Unit := do
     else
       [`verified, `counterexample, `synchronized, `nonperiodic, `not_highway,
        `cardinality, `initial_color, `prefix_bound]
-  for n in `Ant.theorem1 :: goals.map (fun g => target ++ g) do
+  let rectGoals : List Name := [`verified, `cardinality, `initial_color, `joined,
+    `laps, `nonperiodic, `not_highway, `counterexample]
+  let requested := if target == `RectResults then
+      [`RectResults.infinite_family, `RectResults.different_rectangles,
+       `RectResults.no_reference_suffix, `RectResults.no_square_suffix, `RectResults.explicit,
+       `RectXY.Family.family, `RectXY.Family.cardinality, `RectXY.distinct,
+       `RectXY.rigidity, `RectXY.history_project, `RectXY.Joined.forever] ++
+        (rectGoals.map fun g => `TallSeed ++ g) ++ (rectGoals.map fun g => `WideSeed ++ g)
+    else if target == `TallSeed || target == `WideSeed then
+      rectGoals.map fun g => target ++ g
+    else `Ant.theorem1 :: goals.map (fun g => target ++ g)
+  for n in requested do
     let some (.thmInfo _) := checked.toKernelEnv.find? n
       | throw (IO.userError s!"Missing theorem {n}")
     IO.println s!"Checked {n}"
@@ -65,4 +77,7 @@ def main (args : List String) : IO Unit :=
   | [] | ["SmallSeed"] => verifyAll `SmallSeed
   | ["RecordSeed"] => verifyAll `RecordSeed
   | ["Suffix"] => verifyAll `Suffix
-  | _ => throw (IO.userError "Expected SmallSeed, RecordSeed or Suffix")
+  | ["TallSeed"] => verifyAll `TallSeed
+  | ["WideSeed"] => verifyAll `WideSeed
+  | ["RectResults"] => verifyAll `RectResults
+  | _ => throw (IO.userError "Expected a supported Lean library target")

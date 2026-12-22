@@ -105,6 +105,42 @@ struct Solver {
         return mask;
     }
     void init(string reference, string fn, int k) {
+        if (10000 <= k && k <= 10808) {
+            // A rectangular lap uses 10000 + 100*x + y. Small indices still select squares.
+            k -= 10000;
+            const int kx = k / 100, ky = k % 100;
+            if (kx > 8 || ky > 8)
+                throw runtime_error("unsupported rectangle");
+            s.read(fn, T);
+            State origin;
+            int t;
+            origin.read(reference, t);
+            State first = origin;
+            bool f0[M]{};
+            for (int i = 0; i < 2488; ++i) {
+                if (abs(X(first.p)) > 60 || abs(Y(first.p)) > 60)
+                    throw runtime_error("lap overflow");
+                f0[first.p] = 1;
+                first.step();
+            }
+            ref.p = cell(-8 - 2 * kx, 40 + 2 * ky);
+            ref.d = 0;
+            for (int q = 0; q < M; q++) {
+                int x = X(q), y = Y(q);
+                for (int i = 0; i < kx; i++)
+                    x += x < 0 ? 2 : -2;
+                for (int i = 0; i < ky; i++)
+                    y += y < 0 ? 2 : -2;
+                int r = cell(x, y);
+                ref.b[q] = origin.b[r];
+                for (int i = 0; i < 35; i++) {
+                    care[q] |= f0[r];
+                    r = partner(r);
+                }
+            }
+            reset(s, T);
+            return;
+        }
         if (k < 0 || k > 8)
             throw runtime_error("k outside supported range");
         s.read(fn, T);

@@ -16,7 +16,8 @@ private def inspectTarget (target : Name) : IO Unit := do
   let mut checked : Array ConstantInfo := #[]
   let mut skips : NameSet := {}
   for name in env.header.moduleNames, md in env.header.moduleData do
-    unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix].any (fun p => p.isPrefixOf name) do continue
+    unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults].any (fun p => p.isPrefixOf name) do continue
     count := count + 1
     for c in md.constants do
       total := total + 1
@@ -45,4 +46,7 @@ def main (args : List String) : IO Unit :=
   | [] | ["SmallSeed"] => inspectTarget `SmallSeed
   | ["RecordSeed"] => inspectTarget `RecordSeed
   | ["Suffix"] => inspectTarget `Suffix
-  | _ => throw (IO.userError "Expected SmallSeed, RecordSeed or Suffix")
+  | ["TallSeed"] => inspectTarget `TallSeed
+  | ["WideSeed"] => inspectTarget `WideSeed
+  | ["RectResults"] => inspectTarget `RectResults
+  | _ => throw (IO.userError "Expected a supported Lean library target")

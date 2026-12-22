@@ -1,20 +1,26 @@
 # Searching for smaller spiral seeds
 
-The smallest seed certified on this branch has **152 initial black cells**.
-It follows the expanding square spiral after a finite startup. Its turns
+The smallest seed certified on this branch has **145 initial black cells**.
+It enters an expanding rectangular spiral after 24,218 steps. Its turns
 have no positive eventual period, so the ant never settles into a 104-step
-highway. The least possible number of black cells remains open.
+highway. The minimum number of initial black cells remains open.
 
-[Coordinates](records/152/seed.json) · [Text grid](records/152/board.txt) · [Lean proof](lean/RecordSeed.lean) · [Checks and edit history](records/README.md) · [Initial board](figures/current.svg)
+[Coordinates](rectangles/wide/seed.json) · [Text grid](rectangles/wide/board.txt) · [Lean proof](lean/WideSeed.lean) · [Checks and edit histories](rectangles/README.md) · [Initial board](figures/wide.svg)
 
-![Initial changes in paper coordinates and two stages of the new spiral](figures/research.svg)
+![Single laps of the 145-cell wide, reference square and 159-cell tall trajectories](figures/rectangles.svg)
 
-The first panel compares the locations of the marks in paper coordinates.
+The three infinite turn sequences stay different after all possible time
+shifts. The [rectangular construction](RECTANGULAR.md) gives infinitely
+many such sequences. The smallest [square example](records/README.md)
+here uses 152 cells.
+
 The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
 stays on `main`. Its files at the repository root and its paper are preserved here.
 
 ## Research results
 
+- [Rectangular spirals](rectangles/README.md) use a **145-cell wide board** and a **159-cell tall board**. [RectResults](lean/RectResults.lean) proves the infinite family and the absence of common turn suffixes between the different shapes.
+- [Square spirals](records/README.md) shorten the startup and reduce the initial population by replacing parts of the path. The [search log](records/SEARCH.md) contains reproduction commands.
 - [Zero or one initial black cell](bounds/one/README.md) always leads to the standard highway. This independent check of a known result uses 22 infinite rays and 1,607 finite placements. Lean checks the insertion argument. A separate C++ program checks the trajectories and inequalities.
 - [Post-build Lean checks](VERIFICATION.md#checks-after-compilation) identify the exact text grid with the formal input and replay the proof terms in a fresh kernel environment.
 - [Deletion tests](bounds/DELETIONS.md) cover all **863,097** ways to remove one, two or three initial marks from the 173-cell seed. In every case the ant eventually enters a standard 104-step highway. A useful local change may require adding marks as well.
