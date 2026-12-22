@@ -1,4 +1,6 @@
-# Two rectangular spirals
+# The first two rectangular spirals
+
+The [137-cell start](narrow/README.md) reaches the tall spiral with 22 fewer initial marks. The two original boards below illustrate how the horizontal and vertical extensions differ.
 
 A **145-cell input** follows a spiral with an extra horizontal connector
 on both horizontal sides. A **159-cell input** has one more vertical

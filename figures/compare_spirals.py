@@ -75,6 +75,7 @@ if __name__ == "__main__":
     wide, tall = load("wide"), load("tall")
     board_picture("wide", wide[0])
     board_picture("tall", tall[0])
+    board_picture("narrow", load("narrow")[0])
     b, t, k = load_seed(ROOT / "records/152/seed.json")
     c = Canvas(
         1496,

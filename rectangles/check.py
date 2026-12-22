@@ -113,7 +113,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--laps", type=int, default=10)
     args = parser.parse_args()
-    for name in ("tall", "wide"):
+    for name in ("tall", "wide", "narrow"):
         verify(name, natural(args.laps))
 
 

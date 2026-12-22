@@ -70,3 +70,7 @@ Sometimes an initial set of exterior excursions can be removed as well,
 with the first retained color charged to each affected cell. Hashes and
 sampling guide the search only. Each saved board is replayed against the
 full protected footprint. This search does not establish optimality.
+
+## Rectangular targets
+
+The common [patch solver](patch.hpp) also accepts an explicit finite goal for a signed rectangle. See the [137-cell search](../../rectangles/narrow/README.md#repeat-the-search-after-row-47) for the goal format in use, an example of [changing the starting pose](launch.cpp) and the saved search archives.

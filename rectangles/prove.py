@@ -1,4 +1,4 @@
-"""Regenerate the Lean data and finite prefix for the two rectangular seeds."""
+"""Regenerate the Lean data and finite prefix for the rectangular seeds."""
 
 import argparse
 from pathlib import Path
@@ -146,7 +146,7 @@ end RectSeed
 
 
 def generate():
-    for name in ("tall", "wide"):
+    for name in ("tall", "wide", "narrow"):
         for path, source in template(name):
             module = name.capitalize()
             yield (
@@ -176,5 +176,5 @@ if __name__ == "__main__":
     print(
         "Sources agree."
         if args.check
-        else "Generated TallSeed, WideSeed and their text grid checks."
+        else "Generated rectangular seeds and their text grid checks."
     )
