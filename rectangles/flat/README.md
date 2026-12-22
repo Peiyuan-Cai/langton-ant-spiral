@@ -56,6 +56,11 @@ new moves is cheaper, even when the removed segment has arbitrary
 length. The checker also gives longer bounds when only four or five
 initial colors can change.
 
+Separately, [deleting any one, two or three marks](../../bounds/delete126/README.md)
+without moving or turning the ant gives the standard 104 highway in
+all 333,501 cases. A three-color edit that saves one mark by moving
+two to one is outside this deletion test.
+
 ## Independent checks
 
 Run these commands from the repository root. The Python code uses

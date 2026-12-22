@@ -1,0 +1,50 @@
+[
+  {
+    "deleted": 1,
+    "cases": 126,
+    "unresolved": 0,
+    "latest_start": 61360,
+    "indices": [
+      53
+    ],
+    "SW_NW_SE_NE": [
+      29,
+      22,
+      29,
+      46
+    ]
+  },
+  {
+    "deleted": 2,
+    "cases": 7875,
+    "unresolved": 0,
+    "latest_start": 91416,
+    "indices": [
+      7,
+      34
+    ],
+    "SW_NW_SE_NE": [
+      1893,
+      1191,
+      1732,
+      3059
+    ]
+  },
+  {
+    "deleted": 3,
+    "cases": 325500,
+    "unresolved": 0,
+    "latest_start": 249184,
+    "indices": [
+      40,
+      96,
+      116
+    ],
+    "SW_NW_SE_NE": [
+      76278,
+      51265,
+      70752,
+      127205
+    ]
+  }
+]

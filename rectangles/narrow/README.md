@@ -81,7 +81,7 @@ The build, root file, [absolute grid proof](../../lean/NarrowGrid.lean)
 and inventory passed. The inventory contains 1,219 logical declarations
 in 38 modules, including 872 theorems. It found no local logical axiom,
 skipped theorem or dependency on a skipped declaration. The last command
-is an additional replay of proof terms in a fresh environment.
+also replayed all 1,219 safe declarations in a fresh kernel environment.
 
 ## Repeat the search after row 47
 

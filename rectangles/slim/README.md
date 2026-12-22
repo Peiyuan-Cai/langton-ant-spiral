@@ -105,8 +105,8 @@ The build passed, followed by the trust-zero root check, the absolute
 text-grid proof and an inventory of 1,223 safe declarations in 38 local
 modules, including 874 theorems. The inventory found no local logical
 axioms, skipped theorems or logical dependencies on skipped declarations.
-The last command replays the proof terms in a fresh environment as an
-additional check.
+The last command also replayed all 1,223 safe declarations in a fresh
+kernel environment.
 
 This board adapts [Muller's example](../../SOURCES.md#muller) under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The [first

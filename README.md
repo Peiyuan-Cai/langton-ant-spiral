@@ -29,6 +29,7 @@ stays on `main`. Its files at the repository root and its paper are preserved he
 ## Research results
 
 - [Two more vertical contractions](search/chronology/README.md) take the 133-cell square to 127 and then 126. A change at four cells preserves all 103 crossings of the dividing line. The [independent checker](rectangles/vertical.py) replays all 94 local edits, including intermediate increases.
+- [All 333,501 pure deletions](bounds/delete126/README.md) of one, two or three marks from the 126-cell board lead to the standard highway at the original pose. A cheaper counterexample within three changed colors would have to remove two marks and add one.
 - [Single-segment replacements](bounds/segment126/README.md) cannot improve the 126-cell board with 46 or fewer new steps, even if the removed section is arbitrarily long. The two joins keep their positions and headings.
 - [Two vertical contractions](search/chronology/README.md) give a **133-cell square**. The [edit log](records/SEARCH.md) covers the 591 changes on this path and the four on the branch to [142](records/142/seed.json).
 - [Three compatible edits](rectangles/slim/README.md) each save one mark after a second contraction. A [separate local solver](search/south/README.md) recovers two more while preserving 17,816 exterior reads. Seven later edits yield 134.

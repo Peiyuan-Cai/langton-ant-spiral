@@ -2,6 +2,7 @@
 
 Each bound addresses a specific class of starting boards or trajectories. None gives the minimum over all possible finite starting boards.
 
+- [Deleting up to three of the 126 marks](delete126/README.md) gives 333,501 certified standard highways when the initial position and heading are fixed. This rules out any cheaper counterexample differing in at most two colors at that pose.
 - [A single replacement in the 126-cell trajectory](segment126/README.md) cannot save any marks with at most 46 new turns. If the edit changes at most five initial cells the limit increases to 200 turns, or 580 with four cells.
 - [Deletion tests](DELETIONS.md) exclude the 863,097 pure deletions of one, two or three cells from the published 173-cell seed at its fixed pose. The tests certify the standard highway in each case.
 - [Direct suffixes](DIRECT.md) concern the turn sequence of Gundersen’s reference ant. If an ant must follow that sequence from a prescribed phase with **no preliminary steps**, the least initial cost over phases in lap $k$ is exactly $731+32k$. The first lap attains 731 at offsets 89 and 108.

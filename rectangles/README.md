@@ -93,7 +93,8 @@ The grid files import the text, reconstruct the actual normalized finite
 set, and prove that the board has the advertised size and a white starting
 cell, has no eventual period and fails the standard highway predicate.
 The [post-build checks](../VERIFICATION.md#checks-after-compilation)
-inspect local declarations and can replay the proof terms independently.
+inspect local declarations. The fresh kernel replay for `RectResults`
+checked 1,457 declarations in 50 local modules.
 
 ## How the counts fell
 
