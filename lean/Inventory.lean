@@ -17,7 +17,8 @@ private def inspectTarget (target : Name) : IO Unit := do
   let mut skips : NameSet := {}
   for name in env.header.moduleNames, md in env.header.moduleData do
     unless [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `Isolation].any (fun p => p.isPrefixOf name) do continue
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `Isolation, `RectXYPeriod, `RectXYSigned,
+    `RectXYFrontier, `RectXYOptimal, `RectXYStartup].any (fun p => p.isPrefixOf name) do continue
     count := count + 1
     for c in md.constants do
       total := total + 1
@@ -50,4 +51,9 @@ def main (args : List String) : IO Unit :=
   | ["WideSeed"] => inspectTarget `WideSeed
   | ["RectResults"] => inspectTarget `RectResults
   | ["Isolation"] => inspectTarget `Isolation
+  | ["RectXYPeriod"] => inspectTarget `RectXYPeriod
+  | ["RectXYSigned"] => inspectTarget `RectXYSigned
+  | ["RectXYFrontier"] => inspectTarget `RectXYFrontier
+  | ["RectXYOptimal"] => inspectTarget `RectXYOptimal
+  | ["RectXYStartup"] => inspectTarget `RectXYStartup
   | _ => throw (IO.userError "Expected a supported Lean library target")

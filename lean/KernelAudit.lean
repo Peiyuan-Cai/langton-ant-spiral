@@ -8,7 +8,8 @@ open Lean
 
 private def localModule (n : Name) : Bool :=
   [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `Isolation].any (fun p => p.isPrefixOf n)
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `Isolation, `RectXYPeriod, `RectXYSigned,
+    `RectXYFrontier, `RectXYOptimal, `RectXYStartup].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
   initSearchPath (← findSysroot)
@@ -57,9 +58,22 @@ private def verifyAll (target : Name) : IO Unit := do
        `cardinality, `initial_color, `prefix_bound]
   let rectGoals : List Name := [`verified, `cardinality, `initial_color, `joined,
     `laps, `nonperiodic, `not_highway, `counterexample]
-  let requested := if target == `Isolation then
+  let requested := if target == `RectXYSigned then
+      [`RectXY.Period.sharp, `RectXY.Period.example539]
+    else if target == `RectXYPeriod then
+      [`RectXY.Period.as_grammar, `RectXY.Period.initial, `RectXY.Period.next,
+       `RectXY.Period.reduce, `RectXY.Period.after_one, `RectXY.Period.onto]
+    else if target == `Isolation then
       [`Isolation.interval, `Isolation.growth, `Isolation.population,
        `Isolation.sharp, `Isolation.bounds, `Isolation.checked]
+    else if target == `RectXYFrontier then
+      [`RectXY.Frontier.no_adjacent, `RectXY.Frontier.positive, `RectXY.Frontier.signed_bound]
+    else if target == `RectXYStartup then
+      [`RectXY.Startup.sharp, `RectXY.Startup.boundary_sharp,
+       `RectXY.Optimal.sharp, `RectXY.Optimal.boundary]
+    else if target == `RectXYOptimal then
+      [`RectXY.Optimal.minimum, `RectXY.Optimal.at_join, `RectXY.Optimal.any_phase,
+       `RectXY.Optimal.sharp, `RectXY.Optimal.boundary]
     else if target == `RectResults then
       [`RectResults.infinite_family, `RectResults.different_rectangles,
        `RectResults.no_reference_suffix, `RectResults.no_square_suffix, `RectResults.explicit,
@@ -84,4 +98,9 @@ def main (args : List String) : IO Unit :=
   | ["WideSeed"] => verifyAll `WideSeed
   | ["RectResults"] => verifyAll `RectResults
   | ["Isolation"] => verifyAll `Isolation
+  | ["RectXYPeriod"] => verifyAll `RectXYPeriod
+  | ["RectXYSigned"] => verifyAll `RectXYSigned
+  | ["RectXYFrontier"] => verifyAll `RectXYFrontier
+  | ["RectXYOptimal"] => verifyAll `RectXYOptimal
+  | ["RectXYStartup"] => verifyAll `RectXYStartup
   | _ => throw (IO.userError "Expected a supported Lean library target")

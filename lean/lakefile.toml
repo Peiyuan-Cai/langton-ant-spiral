@@ -39,6 +39,21 @@ name = "RectResults"
 [[lean_lib]]
 name = "Isolation"
 
+[[lean_lib]]
+name = "RectXYFrontier"
+
+[[lean_lib]]
+name = "RectXYOptimal"
+
+[[lean_lib]]
+name = "RectXYStartup"
+
+[[lean_lib]]
+name = "RectXYPeriod"
+
+[[lean_lib]]
+name = "RectXYSigned"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
