@@ -1,2 +1,5 @@
 * text=auto eol=lf
 *.pdf binary
+sources/*.json -text
+sources/*.txt -text
+sources/LICENSE-Morihara.txt whitespace=cr-at-eol

@@ -1,0 +1,48 @@
+[
+  {
+    "population": 126,
+    "delay": 23405,
+    "max_new": 46,
+    "nodes": 109955945,
+    "hits": 0,
+    "best": 126,
+    "last_black": 9389,
+    "start_radius": 34,
+    "footprint_min": 23,
+    "max_lap": 17,
+    "min_dark": 759,
+    "last_cut": 10581
+  },
+  {
+    "population": 126,
+    "delay": 23405,
+    "max_new": 200,
+    "edits": 5,
+    "adds": 2,
+    "nodes": 362338055,
+    "hits": 0,
+    "best": 126,
+    "last_black": 9389,
+    "start_radius": 34,
+    "footprint_min": 23,
+    "max_lap": 55,
+    "min_dark": 759,
+    "last_cut": 11140
+  },
+  {
+    "population": 126,
+    "delay": 23405,
+    "max_new": 580,
+    "edits": 4,
+    "adds": 1,
+    "nodes": 305681844,
+    "hits": 0,
+    "best": 126,
+    "last_black": 9389,
+    "start_radius": 34,
+    "footprint_min": 23,
+    "max_lap": 150,
+    "min_dark": 759,
+    "last_cut": 16335
+  }
+]

@@ -20,6 +20,25 @@ python3 make_input.py ../seed.json --check
 
 Running the generator without `--check` rewrites the input, checkpoints and theorems for a new candidate. Review any changes before rebuilding.
 
+## Optional audit after the build
+
+[GridAudit.lean](GridAudit.lean) independently checks the text grid and proves the theorem for that file. [Inventory.lean](Inventory.lean) checks the logical dependencies and [KernelAudit.lean](KernelAudit.lean) replays the proof terms in a fresh kernel environment. See the [commands and expected results](../VERIFICATION.md#checks-after-compilation).
+
+## Research seeds
+
+Build the [116-cell proof](EastSeed.lean) with `lake build EastSeed`.
+[EastGrid](EastGrid.lean) proves the statement directly for the published
+text grid. The [verification guide](../rectangles/east/README.md#verification)
+includes commands for both checks and the kernel replay.
+
+The earlier [133-cell square](RecordSeed.lean) uses `lake build RecordSeed`.
+The [research log](../records/README.md) covers earlier square starts.
+The default `lake build` still proves the 173-cell result.
+
+## An optional target for bounds
+
+[Suffix.lean](Suffix.lean) proves a bound for an arbitrary initial board that eventually follows the reference turn sequence. It also certifies the matching examples. Rebuild it with `lake build Suffix`. The [proof guide and audit commands](../bounds/SHARP.md) give the quantifiers and explain why a long startup can evade the lower bound for an immediate join.
+
 ## What the theorems say
 
 | Name in `SmallSeed` | Statement |
@@ -54,3 +73,30 @@ The final files use `#print axioms` for auditing. The kernel checks the finite c
 - Benjamin Gundersen, [*Langton’s ant need not build a highway*](https://hexagonmath.org/pdf/2612.04270v1). The [pinned Lean project](https://github.com/404RubberDuck/langton-ant/tree/01ecfa1ae4ef170b127efa94d3532e246b116d4d/lean) supplies `Challenge.lean` and the imported `Corner` modules. The buffer proofs adapt its bit and observation lemmas. [MIT notice](LICENSE-Gundersen.txt).
 - Ryo Morihara, [pinned Lean sources](https://github.com/chw5gvkd82-cpu/langtons-ant-spiral-seeds/tree/47ff1c515c4c5efb339c5fdc35b2dc7b91e722b5/reference/lean). The closure and coupling argument adapts `Spiral385x17542`. This version handles a later lap, a change of starting frame and first-read coverage. [MIT notice](LICENSE-Morihara.txt).
 - The 173-cell input is an adaptation of [Davi Arthur Muller’s 233-cell board](../SOURCES.md). See the credit and changes there.
+
+## Research branch
+
+`lake build` continues to build the 173-cell release. The additional
+libraries below may be built individually. Follow the linked notes
+for grid checks, post-build verification and the scope of each result.
+
+| Target | Result |
+|---|---|
+| `RecordSeed` | [Smaller input reaching the reference spiral](../records/README.md) |
+| `Suffix` | [Sharp cost for a reference turn suffix](../bounds/SHARP.md) |
+| `EastSeed` | [A 116-cell start for the one-unit wide spiral](../rectangles/east/README.md) |
+| `FlatSeed` | [A 126-cell start for the two-unit wide spiral](../rectangles/flat/README.md) |
+| `DeepSeed` | [A 127-cell start for the one-unit wide spiral](../rectangles/deep/README.md) |
+| `SlimSeed` | [A 134-cell start after two contractions](../rectangles/slim/README.md) |
+| `NarrowSeed` | [A 137-cell start for the tall spiral](../rectangles/narrow/README.md) |
+| `RectResults` | [Independent axis lengths, turn sequences and two rectangular examples](../RECTANGULAR.md) |
+| `RectXYOptimal`, `RectXYStartup` | [Exact demand by phase and sharp cost after any delay](../bounds/RECT_OPTIMAL.md) |
+| `RectXYFrontier` | [Obstruction to empty connectors](../bounds/FRONTIER.md) |
+| `RectXYPeriod`, `RectXYSigned` | [Nine base cases and the signed extension](../bounds/PERIOD.md) |
+| `RectXYEdge` | [Sharp costs, minimizing offsets and suffix classes for every signed pair](../bounds/EDGE_LEAN.md) |
+| `RectXYDistinct.Equivalence` | [When two verified trajectories have a common infinite suffix](../bounds/EDGE_LEAN.md#suffix-classes-and-their-exact-costs) |
+| `Isolation` | [A population bound using isolated black cells](../bounds/isolation/README.md) |
+
+The additional commands to replay local declarations use the same
+[verification procedure](../VERIFICATION.md#checks-after-compilation).
+Run them with the corresponding target name.

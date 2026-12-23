@@ -12,6 +12,66 @@ name = "Corner"
 [[lean_lib]]
 name = "SmallSeed"
 
+[[lean_lib]]
+name = "RecordSeed"
+
+[[lean_lib]]
+name = "Suffix"
+
+[[lean_lib]]
+name = "RectXY"
+
+[[lean_lib]]
+name = "RectXYFamily"
+
+[[lean_lib]]
+name = "RectXYDistinct"
+
+[[lean_lib]]
+name = "WideSeed"
+
+[[lean_lib]]
+name = "TallSeed"
+
+[[lean_lib]]
+name = "RectResults"
+
+[[lean_lib]]
+name = "Isolation"
+
+[[lean_lib]]
+name = "RectXYFrontier"
+
+[[lean_lib]]
+name = "RectXYOptimal"
+
+[[lean_lib]]
+name = "RectXYStartup"
+
+[[lean_lib]]
+name = "RectXYPeriod"
+
+[[lean_lib]]
+name = "RectXYSigned"
+
+[[lean_lib]]
+name = "NarrowSeed"
+
+[[lean_lib]]
+name = "SlimSeed"
+
+[[lean_lib]]
+name = "RectXYEdge"
+
+[[lean_lib]]
+name = "DeepSeed"
+
+[[lean_lib]]
+name = "FlatSeed"
+
+[[lean_lib]]
+name = "EastSeed"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

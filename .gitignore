@@ -11,3 +11,8 @@ __pycache__/
 /search/search
 /search/*.in
 /search/*.hist
+
+# Optional external inputs and compiled checkers
+/local/
+/bounds/deletions
+/bounds/bounded

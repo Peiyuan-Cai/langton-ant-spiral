@@ -42,7 +42,7 @@ class Canvas:
     def rule(self, x, y, u, v, color=HAIR, width=1):
         self.add(f'<path d="M{x} {y}L{u} {v}" fill="none" stroke="{color}" stroke-width="{width}"/>')
 
-    def field(self, x, y, side, span, layers, ant=None, center=(0, 3), grid=0):
+    def field(self, x, y, side, span, layers, ant=None, center=(0, 3), grid=0, heading=0):
         """Pixel (x,y) is the upper left corner. Grid coordinates label cell centers."""
         self.rect(x, y, side, side, FIELD, HAIR)
         if span % 2 == 0:
@@ -80,7 +80,9 @@ class Canvas:
         if ant is not None:
             a, b = x0+ant[0]*scale, y0-ant[1]*scale
             size = max(6, scale*.65)
-            self.add(f'<g transform="translate({a} {b}) scale({size})">'
+            require(heading in range(4), "Invalid arrow heading")
+            rotation = f" rotate({90*heading})" if heading else ""
+            self.add(f'<g transform="translate({a} {b}) scale({size}){rotation}">'
                      f'<path d="M0 -1.8L1 1L0 .52L-1 1Z" fill="{RED}" stroke="white" '
                      'stroke-width=".23" stroke-linejoin="round"/></g>')
 
