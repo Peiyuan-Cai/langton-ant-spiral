@@ -143,4 +143,4 @@ There is a precise limit to preserving this route. **Any board with the same fir
 
 The construction adapts [Davi Arthur Muller’s 233-cell board](SOURCES.md#muller) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The proof builds on Benjamin Gundersen’s spiral theorem and Ryo Morihara’s finite comparison method. [Sources and attribution](SOURCES.md) gives pinned versions, license notices and the scope of the comparisons.
 
-Peiyuan-Cai set the research goal. OpenAI Codex agents performed the search, wrote the code and Lean extensions, and drafted the note and figures. No independent human peer review is claimed.
+Peiyuan-Cai set the research goal and guide the agents. OpenAI Codex agents performed the search, wrote the code and Lean extensions, and drafted the note and figures. No independent human peer review is claimed.
