@@ -24,12 +24,16 @@ Running the generator without `--check` rewrites the input, checkpoints and theo
 
 [GridAudit.lean](GridAudit.lean) independently checks the text grid and proves the theorem for that file. [Inventory.lean](Inventory.lean) checks the logical dependencies and [KernelAudit.lean](KernelAudit.lean) replays the proof terms in a fresh kernel environment. See the [commands and expected results](../VERIFICATION.md#checks-after-compilation).
 
-## An optional target for the smallest research seed
+## Research seeds
 
-Build [RecordSeed.lean](RecordSeed.lean) with `lake build RecordSeed`.
-The [research log](../records/README.md) gives the new count, exact
-comparison time, post-build checks and instructions for selecting earlier
-boards. The default `lake build` still proves the 173-cell result.
+Build the [116-cell proof](EastSeed.lean) with `lake build EastSeed`.
+[EastGrid](EastGrid.lean) proves the statement directly for the published
+text grid. The [verification guide](../rectangles/east/README.md#verification)
+includes commands for both checks and the kernel replay.
+
+The earlier [133-cell square](RecordSeed.lean) uses `lake build RecordSeed`.
+The [research log](../records/README.md) covers earlier square starts.
+The default `lake build` still proves the 173-cell result.
 
 ## An optional target for bounds
 
@@ -80,6 +84,7 @@ for grid checks, post-build verification and the scope of each result.
 |---|---|
 | `RecordSeed` | [Smaller input reaching the reference spiral](../records/README.md) |
 | `Suffix` | [Sharp cost for a reference turn suffix](../bounds/SHARP.md) |
+| `EastSeed` | [A 116-cell start for the one-unit wide spiral](../rectangles/east/README.md) |
 | `FlatSeed` | [A 126-cell start for the two-unit wide spiral](../rectangles/flat/README.md) |
 | `DeepSeed` | [A 127-cell start for the one-unit wide spiral](../rectangles/deep/README.md) |
 | `SlimSeed` | [A 134-cell start after two contractions](../rectangles/slim/README.md) |

@@ -146,7 +146,7 @@ end RectSeed
 
 
 def generate():
-    for name in ("tall", "wide", "narrow", "slim", "deep", "flat"):
+    for name in ("tall", "wide", "narrow", "slim", "deep", "flat", "east"):
         for path, source in template(name):
             module = name.capitalize()
             yield (

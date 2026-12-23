@@ -8,7 +8,7 @@ open Lean
 
 private def localModule (n : Name) : Bool :=
   [`Challenge, `Corner, `SmallSeed, `RecordSeed, `Suffix,
-    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `DeepSeed, `FlatSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
+    `RectXY, `RectXYFamily, `RectXYDistinct, `TallSeed, `WideSeed, `RectResults, `NarrowSeed, `SlimSeed, `DeepSeed, `FlatSeed, `EastSeed, `Isolation, `RectXYPeriod, `RectXYSigned,
     `RectXYFrontier, `RectXYOptimal, `RectXYStartup, `RectXYEdge].any (fun p => p.isPrefixOf n)
 
 private def verifyAll (target : Name) : IO Unit := do
@@ -90,7 +90,7 @@ private def verifyAll (target : Name) : IO Unit := do
        `RectXY.Family.family, `RectXY.Family.cardinality, `RectXY.distinct,
        `RectXY.rigidity, `RectXY.history_project, `RectXY.Joined.forever] ++
         (rectGoals.map fun g => `TallSeed ++ g) ++ (rectGoals.map fun g => `WideSeed ++ g)
-    else if target == `TallSeed || target == `WideSeed || target == `FlatSeed || target == `NarrowSeed || target == `SlimSeed || target == `DeepSeed then
+    else if target == `TallSeed || target == `WideSeed || target == `FlatSeed || target == `EastSeed || target == `NarrowSeed || target == `SlimSeed || target == `DeepSeed then
       rectGoals.map fun g => target ++ g
     else `Ant.theorem1 :: goals.map (fun g => target ++ g)
   for n in requested do
@@ -111,6 +111,7 @@ def main (args : List String) : IO Unit :=
   | ["SlimSeed"] => verifyAll `SlimSeed
   | ["DeepSeed"] => verifyAll `DeepSeed
   | ["FlatSeed"] => verifyAll `FlatSeed
+  | ["EastSeed"] => verifyAll `EastSeed
   | ["Isolation"] => verifyAll `Isolation
   | ["RectXYPeriod"] => verifyAll `RectXYPeriod
   | ["RectXYSigned"] => verifyAll `RectXYSigned

@@ -12,6 +12,11 @@ after 69 more local changes. One more vertical compression, then
 another compression and 49 changes give a **126-mark rectangular seed**.
 All five constructions and one single-half example are reproducible here.
 
+The [next contraction](../../rectangles/east/README.md#how-the-count-fell-from-126-to-116)
+starts from the 126-mark board. From the repository root, run
+`python3 rectangles/east/history.py` to combine its two saved halves
+and check the 190 edits leading to 116 marks.
+
 ## Run
 
 Use Python 3.10 or later. The reference argument points at the pinned

@@ -1,11 +1,11 @@
 cff-version: 1.2.0
 message: "Please cite the repository and the exact commit used. See SOURCES.md for the original spiral, proof and starting board."
-title: "A 173-cell seed for the expanding spiral of Langton's ant"
+title: "A 116-cell counterexample for Langton's ant"
 authors:
   - name: "Peiyuan-Cai"
     website: "https://github.com/Peiyuan-Cai"
 repository-code: "https://github.com/Peiyuan-Cai/langton-ant-spiral"
-date-released: "2026-12-22"
+date-released: "2026-12-23"
 keywords:
   - Langton's ant
   - cellular automata

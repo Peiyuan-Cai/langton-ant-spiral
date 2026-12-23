@@ -9,6 +9,7 @@ from test_seed import trace_with_vectors
 from verify import ROOT, Board, reference
 
 CASES = (
+    ("east", 116, 22401, 1, 0, 9300, 1238, 1197, 1551),
     ("flat", 126, 23405, 2, 0, 9390, 1296, 1193, 1504),
     ("deep", 127, 22269, 1, 0, 9994, 1269, 1220, 1676),
     ("slim", 134, 23044, 0, 2, 12695, 1337, 1263, 1778),

@@ -8,9 +8,8 @@ before moving. All unlisted cells are white. In the 39-by-37 text grid,
 row $i$ and column $j$ give $(j-18,22-i)$ with indices starting at zero.
 
 The turns have **no positive eventual period**. In particular, this ant
-never settles on the usual highway of period 104. The example gives an
-upper bound on the global minimum. Whether fewer than 126 marks suffice
-remains open.
+never settles on the usual highway of period 104. This board is the starting point for a
+[116-cell construction](../east/README.md) with a different spiral shape.
 
 ![The initial board, formal checkpoint and spiral twenty laps later](../../figures/flat-growth.svg)
 
@@ -63,10 +62,12 @@ two to one is outside this deletion test.
 
 ## Independent checks
 
-The [verification transcript](verification.txt) records the input hashes,
+The [verification transcript](verification.txt) at [the 126-cell commit](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/2c3eb46c3a08cc1b6c67ba3528c97651e404c9bf) records the input hashes,
 the projected differences, and Lean's output after compilation. The
 [grid theorem](../../lean/FlatGrid.lean) reads [board.txt](board.txt) and
 proves that its board has cardinality 126 and no eventual turn period.
+The two shared audit programs have since gained support for the 116-cell
+target. Their historical hashes refer to that earlier commit.
 
 Run these commands from the repository root. The Python code uses
 the standard library.

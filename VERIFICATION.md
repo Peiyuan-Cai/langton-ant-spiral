@@ -1,6 +1,6 @@
 # Verification record for the 173-cell board
 
-For the research results see the [square](records/README.md#reproduce-the-checks) and [rectangular](rectangles/README.md#check-the-boards) verification records.
+For the 116-cell research result see the [verification commands](rectangles/east/README.md#verification) and [transcript](rectangles/east/verification.txt). For earlier results see the [square](records/README.md#reproduce-the-checks) and [rectangular](rectangles/README.md#check-the-boards) verification records.
 
 Checked on 22 December 2026 on x86-64 Linux. The results below distinguish the mathematical proof, checks on the published files and the optional search. They apply to the files in [CHECKSUMS.sha256](CHECKSUMS.sha256).
 

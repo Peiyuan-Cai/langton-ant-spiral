@@ -1,15 +1,40 @@
-# Searching for smaller spiral seeds
+# A 116-cell counterexample for Langton’s ant
 
-The smallest seed certified on this branch has **126 initial black cells**.
-Start a single ant at $(18,-3)$ facing east on white. Every initial mark
-has been read by step 9,390. At step 23,405 the ant reaches the
-comparison pose for the rectangular spiral $(2,0)$. Lean proves that
-its turns have no positive eventual period, ruling out the standard
-104-step highway. The global minimum is open.
+The smallest start certified on this research branch has **116 initial
+black cells**. Place one ant at $(16,-3)$ facing east on white. It reads
+the last initial mark on step 9,300. After 22,401 steps it follows the
+$(1,0)$ rectangular spiral forever. Lean proves that **no positive period**
+can hold eventually, ruling out the standard 104-step highway.
+The example gives an upper bound of 116. The global minimum remains open.
 
-[Coordinates](rectangles/flat/seed.json) · [Text grid](rectangles/flat/board.txt) · [Lean proof](lean/FlatSeed.lean) · [Checks and history](rectangles/flat/README.md) · [Initial board](figures/flat.svg) · [126-cell verification transcript](rectangles/flat/verification.txt)
+[Coordinates](rectangles/east/seed.json) · [Text grid](rectangles/east/board.txt) · [Initial board](figures/east.svg) · [Lean proof](lean/EastSeed.lean) · [Grid theorem](lean/EastGrid.lean) · [Verification transcript](rectangles/east/verification.txt)
 
-![A 126-mark start, the certified checkpoint and twenty further laps](figures/flat-growth.svg)
+![The 116-cell start, the comparison at step 22,401 and the spiral at step 97,761](figures/east-growth.svg)
+
+## Verify the 116-cell result
+
+Run these commands from the repository root with Python 3.10 or later.
+The first checks 128 laps from the text grid. The second checks the
+finite condition that guarantees agreement for all future laps.
+The third regenerates the Lean inputs in memory and compares them with
+the checked-in sources.
+
+```sh
+python3 rectangles/east/replay.py
+python3 rectangles/check.py --laps 20
+python3 rectangles/prove.py --check
+```
+
+Build the proof with `cd lean && lake build EastSeed`. See the
+[post-build checks](rectangles/east/README.md#verification) for the
+grid proof, axiom inventory and fresh kernel replay.
+
+The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
+stays on `main`. The root `seed.json`, `board.txt`, paper and default
+`lake build` still describe that release. Use [rectangles/east](rectangles/east/)
+for the 116-cell input.
+
+## Five spiral shapes
 
 These five certified starts illustrate five different spiral shapes.
 The [suffix classification](bounds/EDGE_LEAN.md#suffix-classes-and-their-exact-costs)
@@ -17,17 +42,18 @@ proves that no two have an infinite turn suffix in common.
 
 | Marks | Comparison step | Rectangle | $x-y$ | Proof |
 |---:|---:|---:|---:|---|
+| [116](rectangles/east/README.md) | 22,401 | $(1,0)$ | 1 | [EastSeed](lean/EastSeed.lean) |
 | [126](rectangles/flat/README.md) | 23,405 | $(2,0)$ | 2 | [FlatSeed](lean/FlatSeed.lean) |
-| [127](rectangles/deep/README.md) | 22,269 | $(1,0)$ | 1 | [DeepSeed](lean/DeepSeed.lean) |
 | [133](records/README.md) | 20,637 | $(0,0)$ | 0 | [RecordSeed](lean/RecordSeed.lean) |
 | [134](rectangles/slim/README.md) | 23,044 | $(0,2)$ | −2 | [SlimSeed](lean/SlimSeed.lean) |
 | [137](rectangles/narrow/README.md) | 21,040 | $(0,1)$ | −1 | [NarrowSeed](lean/NarrowSeed.lean) |
 
-The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
-stays on `main`. Its files at the repository root and its paper are preserved here.
+The earlier [127-cell board](rectangles/deep/README.md) reaches the same
+$(1,0)$ spiral as the 116-cell board, 132 steps earlier.
 
 ## Research results
 
+- [From 126 to 116](rectangles/east/README.md#how-the-count-fell-from-126-to-116) shortens both horizontal sides, combines parts of two trajectories and changes the starting pose. [Replay all 190 edits](rectangles/east/history.py) with `python3 rectangles/east/history.py`. The last two edits trade five extra steps for three marks and then remove a fourth mark.
 - [Two more vertical contractions](search/chronology/README.md) take the 133-cell square to 127 and then 126. A change at four cells preserves all 103 crossings of the dividing line. The [independent checker](rectangles/vertical.py) replays all 94 local edits, including intermediate increases.
 - [Eight edits of the flat seed](bounds/FLAT_FAMILY.md) produce 144 distinct 126-cell spirals. Two implications decide all 256 combinations. The other 112 boards enter the standard highway.
 - [Replacing the startup](bounds/prefix126/README.md) with at most 150 moves cannot reduce the 126-cell example, even with an arbitrary initial pose and a join to any later offset of its infinite turn sequence.
@@ -52,7 +78,7 @@ stays on `main`. Its files at the repository root and its paper are preserved he
 - [Face circulations](search/FACE_HEIGHTS.md) relate changes in crossing counts, turns and black cells when a route is replaced.
 - [Community comparisons](sources/README.md) reproduce the reference and the smaller inputs that motivated the search.
 
-## A 173-cell seed for Langton’s ant
+## The original 173-cell release
 
 One ant starts on a white cell with **173 black cells** on the infinite square lattice. It eventually follows an expanding square spiral. Its turns have **no positive eventual period**, so it never settles into the standard 104-step highway.
 
@@ -62,9 +88,9 @@ One ant starts on a white cell with **173 black cells** on the infinite square l
 
 The three panels use different scales. [View the initial board at full size](figures/seed.svg).
 
-This gives an **upper bound of 173** on the least number of initial black cells needed for a counterexample. The construction uses 60 fewer cells than [Muller’s 233-cell input](SOURCES.md#muller) and 58 fewer than [Ellwood’s 231-cell example](SOURCES.md#ellwood). The minimum remains open. These comparisons concern specific published boards.
+The original construction uses 60 fewer cells than [Muller’s 233-cell input](SOURCES.md#muller) and 58 fewer than [Ellwood’s 231-cell example](SOURCES.md#ellwood). The minimum remains open. These comparisons concern specific published boards.
 
-## Verify the result
+## Verify the 173-cell result
 
 The fast check uses Python 3.10 or later and the standard library. From the repository root, run
 
@@ -83,7 +109,7 @@ lake build
 
 The first build needs network access for dependencies. The [Lean guide](lean/README.md) describes the proof and [verification record](VERIFICATION.md) lists the expected results. The theorem [`SmallSeed.counterexample`](lean/SmallSeed/Verified.lean) proves the count and the infinite conclusion together. The formal proof includes the reference spiral theorem. [Additional checks](VERIFICATION.md#checks-after-compilation) let you verify the text grid in Lean and replay the compiled proof terms in a fresh kernel environment.
 
-## Run the ant
+## Run the 173-cell board
 
 In [`seed.json`](seed.json), `black` lists the black cells as integer pairs $(x,y)$. All unlisted cells are white. East increases $x$ and north increases $y$. The ant starts at $(25,7)$ facing north. At each update, turn right on white or left on black, flip the current cell and advance one unit. Time $t$ is the state after $t$ updates and before the next read.
 

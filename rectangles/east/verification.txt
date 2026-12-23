@@ -1,0 +1,192 @@
+Verification of the 116-cell spiral seed
+23 December 2026
+
+File hashes (SHA-256)
+---------------------
+79e83e29f6835132ce7b6e3a6718e6e1ed49c82b419b11938b3cb6464e54c2ed  rectangles/east/board.txt
+158418098b0bdfe924875673998794fb7dba83168e0554b235399e44ee457685  rectangles/east/seed.json
+9beb03a78a21951da06a34a659ed0cdbaefd9b93b2922deadc82a64238a057c2  rectangles/east/replay.py
+64b78ab2131aa514dc3c4fa0887efa0f61c2aafeec65a24a7fe015ab1a51d94c  rectangles/east/history.py
+7e0f5cfe17017855bad72ec1a66dd34053cb1a773ec5a341353d524b8203607b  rectangles/east/edits.txt
+bdbbd4c399b7aa808a4e1e9702807539eae7d0aabcbbfebdaffa377991b9082e  rectangles/east/north.half
+34dd63308773ca7e48847854c542d5025a06f561861ea1151c7496f15070511f  rectangles/east/south.half
+f8a1083e38a9750ea25b1788c117b4e3fd95f9542d35277e3167b2f86d944a67  rectangles/east/control.py
+b4ea0af032506bd513aab5b9b16ab59a9519dc601a5523c8785f88356d5cf739  lean/EastGrid.lean
+50773e6c0ce9f2cf37cad3eb21f2d436069426d6b9bd93c1a69017ea0de17185  lean/EastSeed.lean
+0cce4bbd2d3191bb62093bda7d2b4207db7001e7fbcb2d5abdc31b40392b980e  lean/EastSeed/Input.lean
+36eb7be1a55725e720acdd13754bd0b161f0abd847bc68a3429220d8a5615f4a  lean/EastSeed/ReplayA.lean
+f0dd3cc059f84d3f7c8e22cc3d89ed24db0b0ad82d8b8df3b652829814f0dc07  lean/EastSeed/ReplayB.lean
+cde68e57dc1dc19283cc46f7f711076f33ec65b674ecb5b2541442315c300b7e  lean/EastSeed/ReplayC.lean
+d213a449fb0b1963686368769e962059c682bb96586600b749dafdca67c306ca  lean/EastSeed/ReplayD.lean
+76ea04705af1c1fd2f5a3e2399654277d37918e5c320c32c8870f955f4c523f9  lean/EastSeed/Verified.lean
+d4824637c1e31004b32b03d4c8e1b81adc94e248726525416bffe40880a68bdc  lean/Inventory.lean
+c336abd185c199d3db3d711f9178f087d774edf143710c1f14f8567dd0f4e95b  lean/KernelAudit.lean
+dbe1462fddbb6e50fce4ff9e729458f4733d3f8b8bbc3cf88c3ab7d143056272  lean/lakefile.toml
+f16256e5a2fbd9d6f1698b17aa3e11edcfeb0d1f91267fb6d29e929df9913ca3  lean/lake-manifest.json
+55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea  lean/lean-toolchain
+
+python3 rectangles/east/replay.py
+---------------------------------
+116 initial marks, last first read at step 9300
+22401 turns, 0 full laps, 1995 marks, (-10, 40) north
+Turn SHA-256 972f957add2e21558c0c59df57688b44dfd3f4d7cc334b4d03697d690181b77b
+97761 turns, 20 full laps, 4635 marks, (-50, 80) north
+Turn SHA-256 3629d60c73c6312084f38c33c241d8b8d1bd4541665e458c057258a45a65e80a
+1389441 turns, 128 full laps, 18891 marks, (-266, 296) north
+Turn SHA-256 ded61c2ff891bedbde4cbe9f6fd145fb9c010e52ac40e860501b13851648d5cc
+
+python3 rectangles/east/history.py
+----------------------------------
+All 79 shifted crossings agree. The two halves give 263 marks.
+Edit   0  263 marks  signed 12557  comparison 21485
+Edit 109  129 marks  signed 13033  comparison 21961
+Edit 129  126 marks  signed 13465  comparison 22393
+Edit 147  123 marks  signed 13361  comparison 22289
+Edit 148  122 marks  signed 13493  comparison 22421
+Edit 156  121 marks  signed 13601  comparison 22529
+Edit 157  120 marks  signed 13733  comparison 22661
+Edit 158  119 marks  signed 13537  comparison 22465
+Edit 174  118 marks  signed 13453  comparison 22381
+Edit 178  117 marks  signed 13505  comparison 22433
+Edit 190  116 marks  signed 13473  comparison 22401
+The 122-mark board transfers three of six components from the second parent.
+The five turns RRRRL recover edit 188 exactly. The last deletion adds four turns.
+Edits with unused marks at the ordinary comparison [30, 50, 141, 177]
+PASS. All 190 edits passed the infinite guard. The final board matches east.
+
+python3 rectangles/check.py --laps 20 (116-cell entry)
+------------------------------------------------------
+count=116, delay=22401, x=1, y=0, pose=(-10, 40) north
+initial state sha256:fca3e44df48e50cfd5888b84182002e2cc05e84aaed971c6a5aba2f4520f613d
+all marks read by 9300, end=1995, preimage=757
+difference=1238, image=1197, closure=1551, hits=0
+PASS. The guard is clear. Also checked 20 complete laps.
+
+python3 bounds/rect_release.py --seed rectangles/east/seed.json
+---------------------------------------------------------------
+checkpoint (1,0), d=1, representative (-7, -8), m=15808
+116 initial marks, checkpoint after 22401 turns
+earliest T=10709, j=4116, lap (x,y,offset)=(-5, -6, 932), pose=((4, -12), 0)
+previous site (4, -13), actual R, canonical L
+verified release, immediate demand 578, one-turn demand 578
+3008 admissible last mismatches among 15808 positive offsets
+
+python3 rectangles/prove.py --check
+-----------------------------------
+Sources agree.
+
+python3 -m unittest discover -s tests -v
+----------------------------------------
+test_latest_certificates (test_delete126.Deletions.test_latest_certificates) ... ok
+test_start_and_word (test_delete126.Deletions.test_start_and_word) ... ok
+test_input_hashes (test_flat_edits.FlatEdits.test_input_hashes) ... ok
+test_population_and_delays (test_flat_edits.FlatEdits.test_population_and_delays) ... ok
+test_remote_highway_obstacle (test_flat_edits.FlatEdits.test_remote_highway_obstacle) ... ok
+test_literal_grid_and_checkpoints (test_lean_input.LeanInput.test_literal_grid_and_checkpoints) ... ok
+test_independent_words_and_markers (test_rectangles.Rectangles.test_independent_words_and_markers) ... ok
+test_inputs_and_guard (test_rectangles.Rectangles.test_inputs_and_guard) ... ok
+test_negative_controls (test_rectangles.Rectangles.test_negative_controls) ... ok
+test_text_grid_relative_to_ant (test_rectangles.Rectangles.test_text_grid_relative_to_ant) ... ok
+test_record_grids_and_turns (test_research.Research.test_record_grids_and_turns) ... ok
+test_reject_damaged_record (test_research.Research.test_reject_damaged_record) ... ok
+test_replay_and_masks (test_research.Research.test_replay_and_masks) ... ok
+test_inputs (test_seed.Spiral.test_inputs) ... ok
+test_projection (test_seed.Spiral.test_projection) ... ok
+test_reject_bad_inputs (test_seed.Spiral.test_reject_bad_inputs) ... ok
+test_vectors_and_first_reads (test_seed.Spiral.test_vectors_and_first_reads) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 4.656s
+
+OK
+
+Lean toolchain and build
+------------------------
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+lake build EastSeed
+Build completed successfully.
+The second build started with no project build directory and reused pinned dependencies.
+The source checks and declaration inventory matched both times.
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 EastSeed.lean
+-----------------------------------------------------------------------
+'EastSeed.verified' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.cardinality' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.initial_color' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.joined' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.laps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.nonperiodic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.not_highway' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastSeed.counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 EastGrid.lean
+-----------------------------------------------------------------------
+'EastGrid.format_ok' does not depend on any axioms
+'EastGrid.board_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'EastGrid.statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run Inventory.lean EastSeed
+---------------------------------------------------------------------------------------
+Safe axioms: 0. Unsafe compiler placeholders: 39. No skipped theorem and no dependencies on skipped declarations.
+38 modules. 2338 declarations. 1219 safe, 872 of them theorems. 1119 partial or unsafe.
+
+lake env lean -j1 -s262144 -DautoImplicit=false --trust=0 --run KernelAudit.lean EastSeed
+-----------------------------------------------------------------------------------------
+Replaying Challenge (27 declarations)
+Replaying Corner.Walk (70 declarations)
+Replaying Corner.Bits (37 declarations)
+Replaying Corner.Grid (44 declarations)
+Replaying Corner.Initial (7 declarations)
+Replaying Corner.Record (32 declarations)
+Replaying Corner.Slide (90 declarations)
+Replaying Corner.Motion (81 declarations)
+Replaying Corner.Timeline (44 declarations)
+Replaying Corner.Observed (52 declarations)
+Replaying Corner.Finite (4 declarations)
+Replaying Corner.Counts (7 declarations)
+Replaying Corner.Rule (23 declarations)
+Replaying Corner.Match (13 declarations)
+Replaying Corner.Clearance (96 declarations)
+Replaying Corner.DotTest (11 declarations)
+Replaying Corner.Marked (8 declarations)
+Replaying Corner.Comparison (8 declarations)
+Replaying Corner.Dots (19 declarations)
+Replaying Corner.Induction (24 declarations)
+Replaying Corner.Period (26 declarations)
+Replaying Corner.Main (12 declarations)
+Replaying SmallSeed.Buffer (48 declarations)
+Replaying SmallSeed.Bridge (148 declarations)
+Replaying RectXY.Basic (55 declarations)
+Replaying RectXY.Geometry (60 declarations)
+Replaying RectXY.Coupling (25 declarations)
+Replaying RectXY (25 declarations)
+Replaying SmallSeed.Prefix (6 declarations)
+Replaying SmallSeed.Fast (30 declarations)
+Replaying RectXY.Prefix (20 declarations)
+Replaying EastSeed.Input (24 declarations)
+Replaying EastSeed.ReplayA (6 declarations)
+Replaying EastSeed.ReplayB (6 declarations)
+Replaying EastSeed.ReplayC (6 declarations)
+Replaying EastSeed.ReplayD (6 declarations)
+Replaying EastSeed.Verified (15 declarations)
+Replaying EastSeed (4 declarations)
+Checked EastSeed.verified
+Checked EastSeed.cardinality
+Checked EastSeed.initial_color
+Checked EastSeed.joined
+Checked EastSeed.laps
+Checked EastSeed.nonperiodic
+Checked EastSeed.not_highway
+Checked EastSeed.counterexample
+PASS. Replayed 1219 declarations from 38 local modules. Skipped 1119 partial or unsafe declarations.
+
+Negative control (python3 rectangles/east/control.py)
+-----------------------------------------------------
+Both readers accepted the original grid.
+Moved one mark from column 27 to 26 in row 0. The count remains 116.
+Python rejected the coordinates. Lean accepted the format and rejected input_eq.
+
+Expected failure on the altered copy
+EastGrid.lean:37:5: error: tactic 'decide' proved that the proposition
+  cells = List.map (fun z => Corner.physical (EastSeed.candidate.start.tr z)) EastSeed.candidate.input
+is false

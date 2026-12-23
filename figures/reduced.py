@@ -39,3 +39,4 @@ if __name__ == "__main__":
     draw("slim")
     draw("deep")
     draw("flat")
+    draw("east")

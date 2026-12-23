@@ -69,6 +69,9 @@ name = "DeepSeed"
 [[lean_lib]]
 name = "FlatSeed"
 
+[[lean_lib]]
+name = "EastSeed"
+
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"

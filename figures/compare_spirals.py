@@ -9,14 +9,14 @@ from rectangles.check import certify, compare, load
 from verify import ROOT, load_seed, require, run
 
 
-def board_picture(name, seed):
+def board_picture(name, seed, caption=None):
     count = len(seed.black)
     title = f"{count} black cells"
     c = Canvas(
         960, 968, title, "Black cells, starting position, and heading. North is up."
     )
     c.text(80, 43, title, 30, INK, 700)
-    c.text(80, 80, f"Initial board for the {name} spiral", 21, SOFT)
+    c.text(80, 80, caption or f"Initial board for the {name} spiral", 21, SOFT)
     heading = ("NORTH", "EAST", "SOUTH", "WEST")[seed.heading]
     pointer = "▲▶▼◀"[seed.heading]
     c.text(880, 43, f"{pointer}   {seed.pos}    {heading}", 21, RED, 700, "end", 1)
@@ -81,6 +81,7 @@ if __name__ == "__main__":
     board_picture("slim", load("slim")[0])
     board_picture("deep", load("deep")[0])
     board_picture("flat", load("flat")[0])
+    board_picture("east", load("east")[0], "Initial board for the (1, 0) spiral")
     b, t, k = load_seed(ROOT / "records/152/seed.json")
     c = Canvas(
         1496,

@@ -1,4 +1,12 @@
-# The first two rectangular spirals
+# Rectangular spirals
+
+The [116-cell start](east/README.md) reaches the $(1,0)$ spiral in
+22,401 steps. Its [history](east/history.py) reconstructs the horizontal
+contraction and all 190 edits from the two saved halves. The
+[verification transcript](east/verification.txt) covers the text grid,
+the infinite comparison and the Lean proof.
+
+## Earlier examples
 
 The [126-cell start](flat/README.md) and [127-cell start](deep/README.md) come from shortening both vertical sides of the [133-cell square](../records/README.md) in succession. See [the crossing construction](../search/chronology/README.md). The 127-cell board has the same eventual spiral as the 145-cell example below.
 
@@ -72,7 +80,7 @@ python3 -m unittest discover -s tests -p test_rectangles.py -v
 python3 figures/compare_spirals.py
 ```
 
-The first command checks both infinite comparisons and separately
+The first command checks all seven infinite comparisons and separately
 simulates later laps, comparing words, poses and the full sets of read
 sites. The tests use complex numbers for positions and directions and
 an arithmetic progression for inverse images. One negative control
