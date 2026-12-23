@@ -1,7 +1,7 @@
 # A 116-cell counterexample for Langton’s ant
 
-The smallest start certified on this research branch has **116 initial
-black cells**. Place one ant at $(16,-3)$ facing east on white. It reads
+The smallest start certified here has **116 initial black cells**.
+Place one ant at $(16,-3)$ facing east on white. It reads
 the last initial mark on step 9,300. After 22,401 steps it follows the
 $(1,0)$ rectangular spiral forever. Lean proves that **no positive period**
 can hold eventually, ruling out the standard 104-step highway.
@@ -29,10 +29,26 @@ Build the proof with `cd lean && lake build EastSeed`. See the
 [post-build checks](rectangles/east/README.md#verification) for the
 grid proof, axiom inventory and fresh kernel replay.
 
-The [stable 173-cell release](https://github.com/Peiyuan-Cai/langton-ant-spiral/tree/main)
-stays on `main`. The root `seed.json`, `board.txt`, paper and default
-`lake build` still describe that release. Use [rectangles/east](rectangles/east/)
-for the 116-cell input.
+The root `seed.json`, `board.txt`, paper and default `lake build` describe
+the [original 173-cell release](#the-original-173-cell-release). Use
+[rectangles/east](rectangles/east/) for the 116-cell input.
+
+## How the count dropped from 233 to 116
+
+![Initial black cells across 1,170 changes. The lowest count falls from 233 through 173, 133, 127 and 126 to 116. The six boards below use the same scale.](figures/reductions.svg)
+
+Each point represents a starting board. The blue line shows its black
+cell count and the teal line tracks the lowest count reached so far.
+The largest jump came when we shortened both horizontal sides of the
+spiral. The new board had **263 marks**. A further 190 edits brought
+the count down to **116**.
+
+The plot follows the [first 290 edits](search/README.md) from Muller’s
+board, [591 changes on the path to 133](records/README.md#how-the-search-progressed),
+[two vertical contractions](rectangles/vertical.py) and the
+[final reduction from 126 to 116](rectangles/east/README.md#how-the-count-fell-from-126-to-116).
+Each change of donor board and each assembly of two halves counts as
+one transition. Run `python3 figures/reductions.py` to redraw the figure.
 
 ## Five spiral shapes
 
@@ -129,11 +145,11 @@ Each coordinate eventually alternates between two values, so this closure is fin
 
 ![The two boards at the comparison time and the disjoint projected closure and first-lap footprint](figures/certificate.svg)
 
-## How the count dropped from 233 to 173
+## The first 290 edits
 
-We used local changes that preserve the spiral while allowing the route and its duration to change. Some exterior excursions can be skipped once their last relevant read is known. The final board keeps 103 initial marks from Muller, removes 130 and adds 70. The [search notes](search/README.md) explain the geometry, the order of dependent excursions and a row and column invariant.
+We used local changes that preserve the spiral while allowing the route and its duration to change. Some exterior excursions can be skipped once their last relevant read is known. The 173-cell board keeps 103 initial marks from Muller, removes 130 and adds 70. The [search notes](search/README.md) explain the geometry, the order of dependent excursions and a row and column invariant.
 
-![Initial marks kept, removed and added, alongside the population after each of 290 edits](figures/edits.svg)
+[See the original 233-to-173 comparison](figures/edits.svg) or [follow the full path to 116](#how-the-count-dropped-from-233-to-116).
 
 Run `python3 search/replay.py --windows` to check all 291 boards, including the starting board. Each one has its own finite certificate.
 
